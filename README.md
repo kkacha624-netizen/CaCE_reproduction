@@ -1,5 +1,9 @@
 # CaCE再現実験および独自指標の研究
 
+**初版・レビュー待ち**　BARS画像で全結合3層を学習し、同じ形状を赤と緑で推論します。逐次版とバッチ版を比較し、クラス0の有限標本GT-CaCEと性能をJSONに出力します。論文の実験条件の完全再現は未達です。
+
+[実行手順](#使い方) ・ [仕様](specs/inference.md) ・ [数式](formal/metrics.md) ・ [設計判断](docs/adr.md) ・ [測定結果](docs/benchmark.md) ・ [レビュー](docs/review.md)
+
 ## 概要
 このリポジトリは、[CaCE原論文](https://arxiv.org/abs/1907.07165)で定義されているCaCEの計算指標の再現および利用しやすいようアプリケーション化を行うリポジトリである。
 また、CaCEを基にした独自指標についての研究も行う。
@@ -8,7 +12,7 @@
 以下は文献[1, Section 3, p. 3]および文献[1, Section 3.1, p. 3,4]を要約したものである。
 
 CaCEとは分類モデルが実際に利用している概念を特定するための指標であり、絶対値が大きいほど影響度が高い。
-特定の概念の状態を固定し、モデルの正解ラベルの予測確率の差で確認する。
+特定の概念に介入し、分類器の出力ベクトルの期待値の差を調べる。BARSでは文献[1] §5に従い、全標本でクラス0（水平）の予測確率を使う。
 
 例として画像分類を基にする。
 
@@ -31,7 +35,7 @@ $CaCE(C_0, f, b) = \frac{1}{N}\sum\limits_{n\in{\{N\}}\backslash\{b\}}(E_g[f(I)|
 
 - $b$：概念の基準となる値
 
-補足：N-wayカテゴリカル概念変数とは
+補足：N-wayカテゴリカル概念変数はN種類の値のいずれかを取る変数。多値版は今後の対象。
 
 ### 再現の対象・範囲
 まず、画像の生成過程を直接制御できるデータを対象に、GT-CaCE(データ生成過程に正確に介入できる際に算出されたCaCE)の計算とその性質の検証を行う。具体的な再現の対象は以下である。
@@ -48,6 +52,8 @@ VAE-CaCE(介入を生成モデルを用いて近似して算出したCaCE)は本
 
 ### 独自指標とは
 
+以下の二乗式は研究案で、原論文のCaCEとは区別する。初版では算出しない。特に二値の平均差を二乗しても、平均時に生じた標本間の相殺は解消できない。
+
 CaCEでは扱う概念の影響度を、正負を考慮して扱っているため判断への影響度が打ち消されてしまい、判断にとても影響しているはずの概念のCaCEの値が打ち消されてしまうことがあると考えられている。
 そのため、扱うCaCEの各概念の値毎の値を二乗することで、単純に大きさのみで比較できる手法を提案する
 
@@ -61,13 +67,51 @@ $CaCE(C_0, f, b) = \frac{1}{N}\sum\limits_{n\in{\{N\}}\backslash\{b\}}(E_g[f(I)|
 
 
 ## 使い方
-実装に合わせて追記予定
+
+ルートで実行。Linux CPU用の例（Python 3.12、Leanはelanでlean-toolchainを使用）。
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+export PYTHONPATH=src OMP_NUM_THREADS=1
+lake build
+python tests/conformance/check.py
+python -m unittest discover -s tests -v
+python -m cace
+```
+
+Windowsで測定したCUDA 12.8版は次の手順で再構築できる。既に .deps がある場合はインストール不要。Pythonのパスは手元の3.12に合わせる。
+
+```powershell
+$py = "$env:APPDATA\uv\python\cpython-3.12-windows-x86_64-none\python.exe"
+uv --no-cache --system-certs pip install --target .deps --python $py -r requirements.txt --index-url https://download.pytorch.org/whl/cu128
+$env:PYTHONPATH=".deps;src"
+$env:OMP_NUM_THREADS="1"
+& $py -m unittest discover -s tests -v
+& $py -m cace --device cuda
+& $py -m cace --device cuda --heavy --pairs 4096 --batch 512
+```
+
+実測環境はWindowsの仮想環境ランチャーとLeanが起動できず、Python本体と .deps を直接使用。Lean検査はWSL上でリポジトリ直下から `lake build && PYTHONPATH=src python3 tests/conformance/check.py` を実行。NumPy未導入の警告が出るが計算にNumPyは使わない。
+
+出力の `batch.cace` が緑平均−赤平均、`max_abs` が全画像・両クラスの最大絶対誤差。GPUの選び方と測定範囲は[ベンチマーク](docs/benchmark.md)を参照。
 
 ## フォルダ構成
-実装に合わせて追記予定
+
+```
+CaCE-reproduction
+├── README.md
+├── specs/   機能ごとの仕様書
+├── formal/  数理的妥当性の確認・元論文との比較
+├── src/　　 ソースコードファイル　
+├── tests/　 テスト
+├── docs/    specsにいれるもの以外の書類
+├── .github/
+```
 
 ## 参考資料・データ・モデル
-実装に合わせて追記予定
+初版は自前で生成したBARSと自前の全結合モデルのみを使用。以下の外部データ・モデルは将来計画を含む。
 ### 論文
 [1] Yash Goyal, Amir Feder, Uri Shalit, Been Kim, ["Explaining Classifiers with Causal Concept Effect (CaCE)"](https://arxiv.org/abs/1907.07165v2), arXiv:1907.07165v2, 2019. (CaCE原論文)
 
@@ -137,6 +181,8 @@ $CaCE(C_0, f, b) = \frac{1}{N}\sum\limits_{n\in{\{N\}}\backslash\{b\}}(E_g[f(I)|
 </details>
 
 ### 利用したデータ
+取得次第追記する.
+詳細は`specs\datasets.md`に記載する
 - Colored Mnist
   - 関連論文：[2]
   - 入手先：
@@ -150,3 +196,9 @@ $CaCE(C_0, f, b) = \frac{1}{N}\sum\limits_{n\in{\{N\}}\backslash\{b\}}(E_g[f(I)|
   - 取得日：
 
 ### 利用したモデル
+取得・学習次第追記する。詳細は`specs\models.md`に記載する
+CaCE元論文[1]に詳細な内容が記載されていないため、元論文[1]とは異なる可能性がある。
+
+- 全結合3層
+- ResNet50
+- ResNet100
