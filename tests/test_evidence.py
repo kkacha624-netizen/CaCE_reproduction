@@ -7,12 +7,15 @@ from pathlib import Path
 class Evidence(unittest.TestCase):
     def test_saved_reports(self):
         runs = {p.stem: json.loads(p.read_text(encoding="utf8"))
-                for p in Path("docs/results").glob("*.json")}
-        for a, b in (("heavy", "heavy512"), ("cpu", "biased")):
+                for folder in ("docs/results", "docs/sirius")
+                for p in Path(folder).glob("*.json")}
+        for a, b in (("heavy", "heavy512"), ("cpu", "biased"), ("sirius32", "sirius128")):
             for key in ("model_sha256", "input_sha256"):
                 self.assertEqual(runs[a][key], runs[b][key])
             self.assertAlmostEqual(runs[a]["batch"]["cace"], runs[b]["batch"]["cace"], delta=1e-5)
         self.assertEqual(runs["balanced"]["input_sha256"], runs["biased"]["input_sha256"])
+        self.assertEqual(runs["fixed"]["train_red_counts"], [230, 26])
+        self.assertEqual(runs["equal"]["train_red_counts"], [128, 128])
         for name, data in runs.items():
             with self.subTest(name=name):
                 self.assertEqual(data["images"], 2 * data["options"]["pairs"])

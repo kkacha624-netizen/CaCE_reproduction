@@ -1,0 +1,55 @@
+{
+  "options": {
+    "device": "cuda",
+    "sirius": true,
+    "dataset": "colored-mnist",
+    "model": "resnet100",
+    "heavy": false,
+    "red": [],
+    "seed": 42,
+    "pairs": 64,
+    "batch": 128,
+    "repeat": 3
+  },
+  "images": 128,
+  "width": null,
+  "train_red_counts": null,
+  "classes": 10,
+  "dtype": "float32",
+  "parameters": 1607514,
+  "trained": false,
+  "model_sha256": "ab80cfea11c5c4824401251d22b03d866c7337ddd79331f461d115bfcdb3a1a8",
+  "input_sha256": "e8460476d61b5d7962378970220abf3852f74a5cdeb34459a46f7034ab8de0c3",
+  "python": "3.12.15",
+  "system": "Windows",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "hip": null,
+  "hardware": "NVIDIA GeForce RTX 5070 Ti",
+  "serial": {
+    "seconds": [
+      1.091163700002653,
+      1.1349560000016936,
+      1.1830684000015026
+    ],
+    "images_s": 112.77970247287912,
+    "peak_bytes": 18276352,
+    "red_mean": 0.09129062155261636,
+    "green_mean": 0.0912603260949254,
+    "cace": -3.029545769095421e-05
+  },
+  "batch": {
+    "seconds": [
+      0.013382899996940978,
+      0.01089019999926677,
+      0.0106240999957663
+    ],
+    "images_s": 11753.686801768394,
+    "peak_bytes": 35645952,
+    "red_mean": 0.09129062155261636,
+    "green_mean": 0.09126032597851008,
+    "cace": -3.0295574106276035e-05
+  },
+  "max_abs": 1.4901161193847656e-08,
+  "effect_error": 1.1641532182693481e-10
+}
