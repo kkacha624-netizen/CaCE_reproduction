@@ -1,0 +1,7 @@
+.deps/
+.venv/
+.lake/
+__pycache__/
+*.pyc
+runs/
+.ruff_cache/

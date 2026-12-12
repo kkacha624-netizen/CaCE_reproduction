@@ -1,0 +1,9 @@
+name = "bars"
+defaultTargets = ["CaCE"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "CaCE"
+srcDir = "formal"
