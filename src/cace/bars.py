@@ -16,16 +16,20 @@ def pairs(n, seed):
     return red, green, y
 
 
-def classifier(width):
-    return nn.Sequential(nn.Flatten(), nn.Linear(768, width), nn.ReLU(),
-                         nn.Linear(width, width), nn.ReLU(), nn.Linear(width, 2))
+def classifier(width, side=16, classes=2):
+    return nn.Sequential(nn.Flatten(), nn.Linear(3 * side * side, width), nn.ReLU(),
+                         nn.Linear(width, width), nn.ReLU(), nn.Linear(width, classes))
 
 
 def train(model, seed, horizontal, vertical):
     red, green, y = pairs(512, seed)
-    prob = torch.tensor([horizontal, vertical])[y]
-    draw = torch.rand(len(y), generator=torch.Generator().manual_seed(seed + 1))
-    x = torch.where((draw < prob)[:, None, None, None], red, green)
+    rng = torch.Generator().manual_seed(seed + 1)
+    is_red = torch.zeros(len(y), dtype=torch.bool)
+    for label, probability in enumerate((horizontal, vertical)):
+        subset = torch.where(y == label)[0]
+        order = torch.randperm(len(subset), generator=rng)
+        is_red[subset[order[:round(len(subset) * probability)]]] = True
+    x = torch.where(is_red[:, None, None, None], red, green)
     opt = torch.optim.Adam(model.parameters(), lr=.003)
     model.train()
     for _ in range(20):
@@ -33,4 +37,4 @@ def train(model, seed, horizontal, vertical):
         nn.functional.cross_entropy(model(x), y).backward()
         opt.step()
     model.eval()
-    return [int((draw[y == k] < prob[y == k]).sum()) for k in range(2)]
+    return [int(is_red[y == k].sum()) for k in range(2)]
