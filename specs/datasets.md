@@ -72,3 +72,5 @@
 ## 参考文献
 
 [1] Y. Goyal, A. Feder, U. Shalit, and B. Kim, "Explaining Classifiers with Causal Concept Effect (CaCE)," arXiv:1907.07165v2, 2020. https://arxiv.org/abs/1907.07165v2
+## 12月13日の実行仕様
+BARSはD2に更新。Colored-MNISTはMNISTテスト画像先頭n件（1〜10000）の濃淡を255で割りRまたはGだけに置く。3×28×28。ラベル不要。原論文§5.2の色分布は再現しない。
