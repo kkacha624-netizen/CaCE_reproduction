@@ -8,10 +8,10 @@ def _check(model, x):
         raise ValueError("expected nonempty FP32 batch")
 
 
-def _forward(model, x):
+def _forward(model, x, classes):
     logits = model(x)
-    if logits.shape != (len(x), 2):
-        raise ValueError("expected two logits per sample")
+    if classes < 2 or logits.shape != (len(x), classes):
+        raise ValueError("expected requested number of logits per sample")
     return logits.softmax(1)
 
 
@@ -23,14 +23,14 @@ def _finish(chunks):
 
 
 @torch.inference_mode()
-def serial(model, x):
+def serial(model, x, classes=2):
     _check(model, x)
-    return _finish([_forward(model, row.unsqueeze(0)) for row in x])
+    return _finish([_forward(model, row.unsqueeze(0), classes) for row in x])
 
 
 @torch.inference_mode()
-def predict(model, x, batch):
+def predict(model, x, batch, classes=2):
     _check(model, x)
     if type(batch) is not int or batch <= 0:
         raise ValueError("expected positive batch size")
-    return _finish([_forward(model, part) for part in x.split(batch)])
+    return _finish([_forward(model, part, classes) for part in x.split(batch)])

@@ -10,3 +10,7 @@ I2	-	tests/test_engine.py	test_I2
 B1	-	tests/test_cli.py	test_B1_report
 B1	-	tests/test_engine.py	test_B1_model
 B1	-	tests/test_evidence.py	test_saved_reports
+D2	-	tests/test_workloads.py	test_D2
+W1	paired	tests/test_workloads.py	test_W1
+W2	-	tests/test_workloads.py	test_W2
+W3	-	tests/test_workloads.py	test_W3
