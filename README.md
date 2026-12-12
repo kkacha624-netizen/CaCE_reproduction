@@ -1,6 +1,8 @@
 # CaCE再現実験および独自指標の研究
 
-**初版・レビュー待ち**　BARS画像で全結合3層を学習し、同じ形状を赤と緑で推論します。逐次版とバッチ版を比較し、クラス0の有限標本GT-CaCEと性能をJSONに出力します。論文の実験条件の完全再現は未達です。
+**Siriusハッカソン版**　[現地の実行手順・実測結果](docs/sirius.md) ｜ 高負荷版は `--sirius` でColored-MNIST × ResNet-100を選択。独自二乗指標は保留。
+
+**BARS基本版**　BARS画像で全結合3層を学習し、同じ形状を赤と緑で推論します。逐次版とバッチ版を比較し、クラス0の有限標本GT-CaCEと性能をJSONに出力します。論文の実験条件の完全再現は未達です。
 
 [実行手順](#使い方) ・ [仕様](specs/inference.md) ・ [数式](formal/metrics.md) ・ [設計判断](docs/adr.md) ・ [測定結果](docs/benchmark.md) ・ [レビュー](docs/review.md)
 
@@ -90,7 +92,8 @@ $env:PYTHONPATH=".deps;src"
 $env:OMP_NUM_THREADS="1"
 & $py -m unittest discover -s tests -v
 & $py -m cace --device cuda
-& $py -m cace --device cuda --heavy --pairs 4096 --batch 512
+# MNIST取得後
+& $py -m cace --device cuda --sirius --pairs 64 --batch 128
 ```
 
 実測環境はWindowsの仮想環境ランチャーとLeanが起動できず、Python本体と .deps を直接使用。Lean検査はWSL上でリポジトリ直下から `lake build && PYTHONPATH=src python3 tests/conformance/check.py` を実行。NumPy未導入の警告が出るが計算にNumPyは使わない。
@@ -111,7 +114,7 @@ CaCE-reproduction
 ```
 
 ## 参考資料・データ・モデル
-初版は自前で生成したBARSと自前の全結合モデルのみを使用。以下の外部データ・モデルは将来計画を含む。
+BARSのほか、性能測定用にMNISTテスト画像を着色し、独自構成のResNet-100を使用可能。以下の外部データ・モデルは将来計画を含む。
 ### 論文
 [1] Yash Goyal, Amir Feder, Uri Shalit, Been Kim, ["Explaining Classifiers with Causal Concept Effect (CaCE)"](https://arxiv.org/abs/1907.07165v2), arXiv:1907.07165v2, 2019. (CaCE原論文)
 
@@ -181,7 +184,7 @@ CaCE-reproduction
 </details>
 
 ### 利用したデータ
-取得次第追記する.
+MNIST画像の入手手順と検証値は[実行ガイド](docs/sirius.md)を参照。
 詳細は`specs\datasets.md`に記載する
 - Colored Mnist
   - 関連論文：[2]
