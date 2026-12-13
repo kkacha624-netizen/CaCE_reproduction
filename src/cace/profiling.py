@@ -1,5 +1,6 @@
 """Capture one additional inference pass outside benchmark timings."""
 from pathlib import Path
+from shutil import copyfileobj
 from tempfile import TemporaryDirectory
 
 import torch
@@ -30,7 +31,9 @@ def capture(model, host, device, batch, classes, path):
         with record_function("contrast"):
             red, green = p[:, 0].chunk(2)
             effect(red.tolist(), green.tolist())
-    with TemporaryDirectory(dir=path.parent) as tmp:
+    # Kineto on Windows can fail to open paths containing Japanese characters.
+    with TemporaryDirectory() as tmp:
         trace = Path(tmp) / "trace.json"
         prof.export_chrome_trace(str(trace))
-        path.hardlink_to(trace)
+        with trace.open("rb") as source, path.open("xb") as target:
+            copyfileobj(source, target)
