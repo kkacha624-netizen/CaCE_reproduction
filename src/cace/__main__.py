@@ -7,6 +7,7 @@ import subprocess
 import shutil
 import statistics
 import time
+from pathlib import Path
 
 import torch
 
@@ -73,6 +74,7 @@ def main():
     parser.add_argument("--batch", type=int, default=128)
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=1)
+    parser.add_argument("--trace", help="export one additional pass to a new Chrome Trace file")
     parser.add_argument("--mode", choices=["compare", "benchmark"], default="compare")
     parser.add_argument("--check-pairs", type=int)
     parser.add_argument("--order", choices=["serial-first", "batch-first"])
@@ -120,6 +122,7 @@ def main():
     counts = train(model, a.seed, *a.red) if trained else None
     options = vars(a).copy()
     options.pop("data_dir")
+    options.pop("trace")
     report = dict(options=options, images=len(x), width=width, train_red_counts=counts,
                   classes=classes, dtype="float32", parameters=sum(t.numel() for t in model.parameters()),
                   trained=trained, model_sha256=digest(model.state_dict()),
@@ -136,7 +139,11 @@ def main():
             [git, "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
     except (OSError, subprocess.CalledProcessError):
         report["commit"] = None
+    version = Path(__file__).resolve().parents[2] / "VERSION"
+    if version.is_file():
+        report["commit"] = version.read_text(encoding="ascii").strip()
     model.eval().to(a.device)
+    host = x if a.trace else None
     x = x.to(a.device)
     def run_batch():
         return predict(model, x, a.batch, classes)
@@ -162,6 +169,9 @@ def main():
     report["effect_error"] = abs(contrast(baseline) - contrast(batched))
     if max(report["max_abs"], report["effect_error"]) > 1e-5:
         raise RuntimeError(f"inference mismatch: {report['max_abs']}, {report['effect_error']}")
+    if a.trace:
+        from .profiling import capture
+        capture(model, host, a.device, a.batch, classes, a.trace)
     print(json.dumps(report, indent=2, allow_nan=False))
 
 
