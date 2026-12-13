@@ -48,3 +48,25 @@ PyTorch 2.8.0+cu128、FP32、seed 42。各1回準備後3回の中央値。同期
 |[等比](sirius/equal.json)・[偏りあり](sirius/fixed.json)|BARS × MLP、512対、赤128/128枚と230/26枚|クラス0の緑−赤は +0.000074 と −0.187178|
 
 バッチ32測定中はCPUテスト等と重なり、逐次速度も約67〜113枚/秒と変動。速度比や最適値の主張には再測定が必要。学習結果は単一seed。旧データの無作為抽選と今回の固定件数で学習標本が変わる。Sirius上の動作・性能は未検証。
+
+## 12月13日レビュー後の再測定
+
+基準コミット `7fda04d`。CPUは `python -m pip install -r requirements-cpu.txt`、Windows CUDA 12.8は `python -m pip install -r requirements-cuda.txt`。Siriusは施設提供のROCm版PyTorchを使用し、上記スクリプトでHIP・GPUを確認する。施設の実バージョンは初回実行のJSONで確認する。GPU割当条件とドライバーはジョブ記録に添える。
+
+```bash
+export PYTHONPATH=src OMP_NUM_THREADS=1
+python -m cace --sirius --device cuda --pairs 17 --batch 7 --repeat 2 --order batch-first
+BATCHES="128 256 512" bash scripts/sirius.sh data --mode benchmark --pairs 1024 --check-pairs 8 --warmup 5 --repeat 15
+```
+
+第1引数はデータディレクトリ、以降はCLIオプション。既定compareは全件を照合し逐次・バッチ両方を測る。benchmarkは逐次推論を計時外で先頭8対（既定、8対未満なら全件）に限定。最終試行の対応行でmax_absとeffect_errorを計算し、checked_pairsに検査数を記録。batch.caceは全件で算出。計時はモデル、softmax、連結、有限値検査、同期を含み、生成、転送、集計を除く。callsは1試行あたりのモデル呼び出し数。
+
+RTX 5070 Ti、ドライバー621.01。CPUテスト終了後、同一Pythonプロセスで[全17対](recheck/compare.json)を確認後、各条件を順番に測定した。3条件で入力・重みのハッシュ一致。全件確認と各部分確認の最大確率差はいずれも約1.49e-8。
+
+|バッチ|呼び出し数|枚/秒（時間中央値から換算）|時間の母標準偏差÷中央値|
+|---|---:|---:|---:|
+|[128](recheck/128.json)|16|11,937|8.05%|
+|[256](recheck/256.json)|8|16,857|4.29%|
+|[512](recheck/512.json)|4|21,574|1.73%|
+
+単一デバイス、固定順の結果。Siriusの速度と最適バッチサイズは現地で再評価する。
