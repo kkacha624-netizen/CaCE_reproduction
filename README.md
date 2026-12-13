@@ -70,6 +70,8 @@ $CaCE(C_0, f, b) = \frac{1}{N}\sum\limits_{n\in{\{N\}}\backslash\{b\}}(E_g[f(I)|
 
 ## 使い方
 
+**データ復元**　リポジトリ直下で下記のPYTHONPATHを設定後、`python -m cace.prepare` でMNISTテスト画像を取得する。持ち込み先では `python -m cace.prepare --check` で検査する。BARSと着色画像、モデル重みは各実行時に生成される。参考JPEGはローカル資料。詳細は[持ち込み準備](docs/sirius.md)。
+
 GitHub Actionsはpushとpull requestで、Linux CPU版とWindows CUDA版のPython依存関係を解決し、PyPIの既知の脆弱性情報と照合する。検出または監査失敗で該当ジョブが失敗する。Siriusの施設提供ROCm、OSパッケージ、GPUドライバー、Leanはこの監査の範囲外。
 
 2026-12-14の固定一覧 `requirements.txt` の事前監査では、`torch 2.8.0`、`filelock 4.2.4`、`setuptools 78.1.0` に計44件の報告があった（同一IDの重複を含むツール出力）。現在のCPU・CUDAプロファイルでは3パッケージの固定版を更新済み。過去の性能値は旧環境の記録。
@@ -96,7 +98,7 @@ $env:PYTHONPATH=".deps-cu130;src"
 $env:OMP_NUM_THREADS="1"
 & $py -m unittest discover -s tests -v
 & $py -m cace --device cuda
-# MNIST取得後
+& $py -m cace.prepare
 & $py -m cace --device cuda --sirius --pairs 64 --batch 128
 ```
 

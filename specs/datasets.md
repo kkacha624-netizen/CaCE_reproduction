@@ -74,3 +74,7 @@
 [1] Y. Goyal, A. Feder, U. Shalit, and B. Kim, "Explaining Classifiers with Causal Concept Effect (CaCE)," arXiv:1907.07165v2, 2020. https://arxiv.org/abs/1907.07165v2
 ## 12月13日の実行仕様
 BARSはD2に更新。Colored-MNISTはMNISTテスト画像先頭n件（1〜10000）の濃淡を255で割りRまたはGだけに置く。3×28×28。ラベル不要。原論文§5.2の色分布は再現しない。
+
+## D3　クローン後のデータ復元
+
+Git管理外で推論に必要なファイルはMNISTのテスト画像アーカイブ1件。標準ライブラリで取得し、既存のSHA-256とIDX形式を検証してから保存する。正しい既存ファイルは再利用し、破損時は上書きせず失敗する。オフライン検査は通信しない。BARSと着色画像は推論時に生成する。

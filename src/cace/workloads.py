@@ -1,7 +1,4 @@
 """Local, offline workloads. No download or checkpoint loading during inference."""
-import gzip
-import hashlib
-import struct
 from pathlib import Path
 
 import torch
@@ -10,16 +7,13 @@ from torch.nn import functional as F
 
 from .bars import classifier, pairs
 
-ARCHIVE = "t10k-images-idx3-ubyte.gz"
-SHA256 = "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6"
+from .prepare import ARCHIVE, validate
 
 
 def decode(blob, n):
-    if not 1 <= n <= 10000 or hashlib.sha256(blob).hexdigest() != SHA256:
-        raise ValueError("invalid MNIST archive or --pairs outside 1..10000")
-    raw = gzip.decompress(blob)
-    if struct.unpack(">4I", raw[:16]) != (2051, 10000, 28, 28):
-        raise ValueError("invalid IDX header")
+    if not 1 <= n <= 10000:
+        raise ValueError("--pairs outside 1..10000")
+    raw = validate(blob)
     return torch.frombuffer(bytearray(raw[16:16+n*784]), dtype=torch.uint8).view(n, 28, 28)
 
 

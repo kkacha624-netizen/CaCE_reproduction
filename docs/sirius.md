@@ -7,12 +7,13 @@
 ネット接続のある端末のリポジトリ直下で実行。データはGit対象外。施設の手順で圧縮ファイルを計算環境の data/ に配置する。
 
 ```bash
-mkdir -p data
-curl -fLsS https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz -o data/t10k-images-idx3-ubyte.gz
-sha256sum data/t10k-images-idx3-ubyte.gz
+export PYTHONPATH=src
+python -m cace.prepare
+python -m cace.prepare --check
 ```
 
-Windowsでは `curl.exe` と `Get-FileHash data/t10k-images-idx3-ubyte.gz` を使用。期待値は `8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6`。実行時にも照合する。2026-12-13取得。
+Windows PowerShellでは最初に `$env:PYTHONPATH="src"` を設定する。Python 3.12標準ライブラリだけで[公開MNIST](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz)を取得し、検証後に保存する。取得先ではハードリンク対応のファイルシステムを使う。再実行時は既存ファイルを検査して再利用する。破損時は別の空ディレクトリを `--data-dir` で指定する。持ち込み後は計算ノードで `--check` によりオフライン検査できる。
+期待値は `8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6`。実行時にも照合する。2026-12-13取得。
 
 ## 単一MI300Aの割当後
 
