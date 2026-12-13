@@ -51,7 +51,7 @@ PyTorch 2.8.0+cu128、FP32、seed 42。各1回準備後3回の中央値。同期
 
 ## 12月13日レビュー後の再測定
 
-基準コミット `7fda04d`。CPUは `python -m pip install -r requirements-cpu.txt`、Windows CUDA 12.8は `python -m pip install -r requirements-cuda.txt`。Siriusは施設提供のROCm版PyTorchを使用し、上記スクリプトでHIP・GPUを確認する。施設の実バージョンは初回実行のJSONで確認する。GPU割当条件とドライバーはジョブ記録に添える。
+基準コミット `7fda04d`。CPUは `python -m pip install -r requirements-cpu.txt`、Windows CUDAは `python -m pip install -r requirements-cuda.txt`。Siriusは施設提供のROCm版PyTorchを使用し、上記スクリプトでHIP・GPUを確認する。施設の実バージョンは初回実行のJSONで確認する。GPU割当条件とドライバーはジョブ記録に添える。
 
 ```bash
 export PYTHONPATH=src OMP_NUM_THREADS=1
@@ -70,3 +70,9 @@ RTX 5070 Ti、ドライバー621.01。CPUテスト終了後、同一Pythonプロ
 |[512](recheck/512.json)|4|21,574|1.73%|
 
 単一デバイス、固定順の結果。Siriusの速度と最適バッチサイズは現地で再評価する。
+
+### 依存関係の更新（12月14日）
+
+CPU・CUDAはtorch 2.13.0、filelock 4.5.3、setuptools 84.1.0に固定。Windows CUDAはcu130。過去の測定値は当時の環境を記録しており、スループット比較ではPyTorchとGPUランタイムの版もそろえる。
+
+Siriusでは施設提供のROCm PyTorchを使用する。PyTorch公式は2.13.0のLinux向けROCm 7.1・7.2ビルドを案内している。施設のドライバーとMI300Aへの対応を確認し、施設指定の組み合わせで選定する。CPU・CUDA向けrequirementsをROCm環境に適用するとtorchのビルドが置き換わるため、施設環境でHIPを確認してから既存の動作確認コマンドを実行する。CIの監査はCPU・CUDAの解決結果を対象とし、施設提供パッケージの監査・実機実行は別途確認する。[PyTorch公式配布一覧](https://pytorch.org/get-started/previous-versions/)

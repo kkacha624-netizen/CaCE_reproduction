@@ -72,14 +72,14 @@ $CaCE(C_0, f, b) = \frac{1}{N}\sum\limits_{n\in{\{N\}}\backslash\{b\}}(E_g[f(I)|
 
 GitHub Actionsはpushとpull requestで、Linux CPU版とWindows CUDA版のPython依存関係を解決し、PyPIの既知の脆弱性情報と照合する。検出または監査失敗で該当ジョブが失敗する。Siriusの施設提供ROCm、OSパッケージ、GPUドライバー、Leanはこの監査の範囲外。
 
-2026-12-14の固定一覧 `requirements.txt` の事前監査では、`torch 2.8.0`、`filelock 4.2.4`、`setuptools 78.1.0` に計44件の報告があった（同一IDの重複を含むツール出力）。バージョン更新とGPUベンチマークの再検証は別途必要。
+2026-12-14の固定一覧 `requirements.txt` の事前監査では、`torch 2.8.0`、`filelock 4.2.4`、`setuptools 78.1.0` に計44件の報告があった（同一IDの重複を含むツール出力）。現在のCPU・CUDAプロファイルでは3パッケージの固定版を更新済み。過去の性能値は旧環境の記録。
 
 ルートで実行。Linux CPU用の例（Python 3.12、Leanはelanでlean-toolchainを使用）。
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+python -m pip install -r requirements-cpu.txt
 export PYTHONPATH=src OMP_NUM_THREADS=1
 lake build
 python tests/conformance/check.py
@@ -87,12 +87,12 @@ python -m unittest discover -s tests -v
 python -m cace
 ```
 
-Windowsで測定したCUDA 12.8版は次の手順で再構築できる。既に .deps がある場合はインストール不要。Pythonのパスは手元の3.12に合わせる。
+現在のWindows CUDA 13.0版は新しいターゲットディレクトリに構築する。Pythonのパスは手元の3.12に合わせる。
 
 ```powershell
 $py = "$env:APPDATA\uv\python\cpython-3.12-windows-x86_64-none\python.exe"
-uv --no-cache --system-certs pip install --target .deps --python $py -r requirements.txt --index-url https://download.pytorch.org/whl/cu128
-$env:PYTHONPATH=".deps;src"
+uv --no-cache --system-certs pip install --index-strategy unsafe-best-match --target .deps-cu130 --python $py -r requirements-cuda.txt
+$env:PYTHONPATH=".deps-cu130;src"
 $env:OMP_NUM_THREADS="1"
 & $py -m unittest discover -s tests -v
 & $py -m cace --device cuda

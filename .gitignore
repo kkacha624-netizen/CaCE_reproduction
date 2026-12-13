@@ -9,3 +9,4 @@ data/
 *.pt
 *.pth
 *.safetensors
+.deps-cu130/
