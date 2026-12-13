@@ -14,3 +14,5 @@ D2	-	tests/test_workloads.py	test_D2
 W1	paired	tests/test_workloads.py	test_W1
 W2	-	tests/test_workloads.py	test_W2
 W3	-	tests/test_workloads.py	test_W3
+B2	-	tests/test_cli.py	test_B2_subset
+B3	-	tests/test_cli.py	test_B3_benchmark

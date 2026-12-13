@@ -9,9 +9,15 @@ print(torch.version.hip, torch.cuda.get_device_name())'
 mkdir -p runs
 out=$(mktemp -d runs/sirius.XXXXXX)
 echo "Reports in $out"
-for batch in 16 32 64 128; do
-    python -m cace --sirius --data-dir "${1:-data}" --device cuda \
-        --pairs 64 --batch "$batch" --repeat 3 > "$out/$batch.tmp"
+data_dir=${1:-data}
+if (( $# )); then shift; fi
+read -r -a batches <<< "${BATCHES:-16 32 64 128}"
+(( ${#batches[@]} )) || exit 2
+for batch in "${batches[@]}"; do
+    [[ $batch =~ ^[1-9][0-9]*$ ]] || exit 2
+    [[ ! -e "$out/$batch.json" ]] || exit 2
+    python -m cace --sirius --data-dir "$data_dir" --device cuda \
+        --pairs 64 --repeat 3 "$@" --batch "$batch" > "$out/$batch.tmp"
     mv "$out/$batch.tmp" "$out/$batch.json"
 done
 python - "$out" <<'PY'

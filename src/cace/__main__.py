@@ -3,6 +3,8 @@ import hashlib
 import io
 import json
 import platform
+import subprocess
+import shutil
 import statistics
 import time
 
@@ -20,9 +22,22 @@ def digest(obj):
     return hashlib.sha256(buf.getbuffer()).hexdigest()
 
 
-def measure(fn, repeat, gpu):
+def subset(rows, count):
+    if len(rows) % 2 or not 1 <= count <= len(rows) // 2:
+        raise ValueError("invalid number of pairs")
+    red, green = rows.chunk(2)
+    return torch.cat((red[:count], green[:count]))
+
+
+def contrast(p):
+    red, green = p[:, 0].chunk(2)
+    return effect(red.tolist(), green.tolist())
+
+
+def measure(fn, repeat, gpu, warmup):
     sync = torch.cuda.synchronize if gpu else lambda: None
-    fn()
+    for _ in range(warmup):
+        fn()
     sync()
     if gpu:
         torch.cuda.reset_peak_memory_stats()
@@ -40,7 +55,8 @@ def measure(fn, repeat, gpu):
     return p, dict(seconds=times, images_s=len(p) / statistics.median(times),
                    peak_bytes=peak, red_mean=red.double().mean().item(),
                    green_mean=green.double().mean().item(),
-                   cace=effect(red.tolist(), green.tolist()))
+                   median_s=statistics.median(times), min_s=min(times), max_s=max(times),
+                   stdev_s=statistics.pstdev(times), cace=contrast(p))
 
 
 def main():
@@ -56,7 +72,24 @@ def main():
     parser.add_argument("--pairs", type=int, default=512)
     parser.add_argument("--batch", type=int, default=128)
     parser.add_argument("--repeat", type=int, default=3)
+    parser.add_argument("--warmup", type=int, default=1)
+    parser.add_argument("--mode", choices=["compare", "benchmark"], default="compare")
+    parser.add_argument("--check-pairs", type=int)
+    parser.add_argument("--order", choices=["serial-first", "batch-first"])
     a = parser.parse_args()
+    if a.warmup < 0:
+        parser.error("warmup must be nonnegative")
+    if a.mode == "compare":
+        if a.check_pairs is not None:
+            parser.error("--check-pairs requires benchmark")
+        a.order = a.order or "serial-first"
+        checked = a.pairs
+    else:
+        if a.order:
+            parser.error("--order requires compare")
+        checked = min(8, a.pairs) if a.check_pairs is None else a.check_pairs
+        if not 1 <= checked <= a.pairs:
+            parser.error("expected 1 <= check-pairs <= pairs")
     try:
         a.dataset, a.model = resolve(a.sirius, a.dataset, a.model)
         bars_mlp = (a.dataset, a.model) == ("bars", "mlp")
@@ -93,12 +126,40 @@ def main():
                   input_sha256=digest(x), python=platform.python_version(),
                   system=platform.system(), torch=torch.__version__, cuda=torch.version.cuda,
                   hip=torch.version.hip, hardware=torch.cuda.get_device_name() if gpu else platform.machine())
+    report.update(checked_pairs=checked, os_release=platform.release(),
+                  visible_gpus=torch.cuda.device_count() if gpu else 0)
+    try:
+        git = shutil.which("git")
+        if not git:
+            raise FileNotFoundError("git")
+        report["commit"] = subprocess.check_output(  # noqa: S603 - fixed Git metadata query
+            [git, "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        report["commit"] = None
     model.eval().to(a.device)
     x = x.to(a.device)
-    baseline, report["serial"] = measure(lambda: serial(model, x, classes), a.repeat, gpu)
-    batched, report["batch"] = measure(lambda: predict(model, x, a.batch, classes), a.repeat, gpu)
+    def run_batch():
+        return predict(model, x, a.batch, classes)
+
+    def run_serial():
+        return serial(model, x, classes)
+
+    if a.mode == "benchmark":
+        baseline = serial(model, subset(x, checked), classes).cpu()
+        full, report["batch"] = measure(run_batch, a.repeat, gpu, a.warmup)
+        batched = subset(full, checked)
+    else:
+        methods = [("serial", run_serial), ("batch", run_batch)]
+        if a.order == "batch-first":
+            methods.reverse()
+        outputs = {}
+        for name, fn in methods:
+            outputs[name], report[name] = measure(fn, a.repeat, gpu, a.warmup)
+        baseline, batched = outputs["serial"], outputs["batch"]
+        report["serial"]["calls"] = len(x)
+    report["batch"]["calls"] = (len(x) + a.batch - 1) // a.batch
     report["max_abs"] = (baseline - batched).abs().max().item()
-    report["effect_error"] = abs(report["serial"]["cace"] - report["batch"]["cace"])
+    report["effect_error"] = abs(contrast(baseline) - contrast(batched))
     if max(report["max_abs"], report["effect_error"]) > 1e-5:
         raise RuntimeError(f"inference mismatch: {report['max_abs']}, {report['effect_error']}")
     print(json.dumps(report, indent=2, allow_nan=False))
