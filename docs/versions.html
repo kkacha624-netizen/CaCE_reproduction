@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CaCE 推論性能</title><style>
+    body{font:15px system-ui;color:#152b40;background:#f5f8fa;margin:4vw}
+    table{background:white;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th,td{padding:12px;text-align:right;border-bottom:1px solid #d6e0ea;white-space:nowrap}
+    th{background:#18394c;color:white}.bar{min-width:155px;padding:5px;
+    background:linear-gradient(to right,#9ce5d1 var(--w),#eef5f6 var(--w))}
+    summary{cursor:pointer;color:#006659}details{white-space:normal;max-width:180px}
+    </style><h1>CaCE 推論性能</h1><p>colored-mnist / resnet100
+    · 2,048 枚 · 準備 5 回 · 測定 15 回</p>
+    <p>基準　NVIDIA GeForce RTX 5070 Ti · PyTorch 2.8.0+cu128 · 7fda04d340bc93ac3645526ce253d70b8fa4321e<br>候補　NVIDIA GeForce RTX 5070 Ti · PyTorch 2.13.0+cu130 · 99805a5bc1252209fd39dee7f4fa77881a98700d</p><div style="overflow:auto"><table><thead><tr>
+    <th>バッチ</th><th>条件</th><th>枚/秒</th><th>倍率</th><th>ピーク MiB</th>
+    <th>中央値 ms</th><th>標準偏差 ms</th><th>最大確率差</th><th>CaCE差</th><th>各試行 ms</th>
+    </tr></thead><tbody><tr><td>128</td><td>基準</td>
+            <td><div class="bar" style="--w:52.73%">11,937.3</div></td>
+            <td>—</td><td>51.3</td><td>171.56</td>
+            <td>13.80</td><td>1.49e-08</td>
+            <td>9.31e-10</td><td><details><summary>表示</summary>196.01 164.22 175.52 183.02 172.34 169.18 183.01 184.26 161.25 170.58 139.75 153.87 186.75 161.68 171.56</details></td></tr><tr><td>128</td><td>候補</td>
+            <td><div class="bar" style="--w:61.89%">14,010.3</div></td>
+            <td>1.174×</td><td>103.2</td><td>146.18</td>
+            <td>15.61</td><td>2.24e-08</td>
+            <td>0.00e+00</td><td><details><summary>表示</summary>189.49 193.26 160.87 149.86 153.31 144.55 149.12 146.18 145.57 144.79 145.69 145.88 144.32 143.55 165.45</details></td></tr><tr><td>256</td><td>基準</td>
+            <td><div class="bar" style="--w:74.47%">16,856.8</div></td>
+            <td>—</td><td>83.8</td><td>121.49</td>
+            <td>5.22</td><td>1.49e-08</td>
+            <td>0.00e+00</td><td><details><summary>表示</summary>122.11 126.58 123.50 125.93 121.49 121.07 122.90 125.19 120.96 125.96 119.73 120.75 108.17 112.21 113.43</details></td></tr><tr><td>256</td><td>候補</td>
+            <td><div class="bar" style="--w:100.00%">22,636.4</div></td>
+            <td>1.343×</td><td>148.7</td><td>90.47</td>
+            <td>1.68</td><td>2.24e-08</td>
+            <td>0.00e+00</td><td><details><summary>表示</summary>90.04 89.14 90.24 90.47 89.27 90.16 90.44 90.07 92.66 92.74 92.81 94.37 93.55 93.16 93.04</details></td></tr><tr><td>512</td><td>基準</td>
+            <td><div class="bar" style="--w:95.30%">21,573.5</div></td>
+            <td>—</td><td>132.4</td><td>94.93</td>
+            <td>1.65</td><td>1.49e-08</td>
+            <td>0.00e+00</td><td><details><summary>表示</summary>92.61 91.98 91.00 92.95 92.80 95.26 95.66 94.93 95.49 94.57 96.01 95.19 95.66 96.15 92.29</details></td></tr><tr><td>512</td><td>候補</td>
+            <td><div class="bar" style="--w:65.28%">14,776.0</div></td>
+            <td>0.685×</td><td>293.8</td><td>138.60</td>
+            <td>1.59</td><td>2.24e-08</td>
+            <td>1.86e-09</td><td><details><summary>表示</summary>138.01 138.10 138.59 138.33 138.71 137.71 138.69 138.78 138.60 138.53 139.76 138.17 138.70 142.96 143.02</details></td></tr></tbody></table></div>
+    <p>倍率は同じバッチの候補速度÷基準速度。各誤差は各環境内で先頭8対を逐次版と照合した値。</p></html>

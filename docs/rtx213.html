@@ -1,0 +1,52 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CaCE 推論性能</title><style>
+    body{font:15px system-ui;color:#152b40;background:#f5f8fa;margin:4vw}
+    table{background:white;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th,td{padding:12px;text-align:right;border-bottom:1px solid #d6e0ea;white-space:nowrap}
+    th{background:#18394c;color:white}.bar{min-width:155px;padding:5px;
+    background:linear-gradient(to right,#9ce5d1 var(--w),#eef5f6 var(--w))}
+    summary{cursor:pointer;color:#006659}details{white-space:normal;max-width:180px}
+    </style><h1>CaCE 推論性能</h1><p>colored-mnist / resnet100
+    · 2,048 枚 · 準備 5 回 · 測定 15 回</p>
+    <p>基準　NVIDIA GeForce RTX 5070 Ti · PyTorch 2.13.0+cu130 · 99805a5bc1252209fd39dee7f4fa77881a98700d</p><div style="overflow:auto"><table><thead><tr>
+    <th>バッチ</th><th>条件</th><th>枚/秒</th><th>倍率</th><th>ピーク MiB</th>
+    <th>中央値 ms</th><th>標準偏差 ms</th><th>最大確率差</th><th>CaCE差</th><th>各試行 ms</th>
+    </tr></thead><tbody><tr><td>1</td><td>基準</td>
+            <td><div class="bar" style="--w:0.50%">113.2</div></td>
+            <td>—</td><td>60.2</td><td>18097.86</td>
+            <td>3215.46</td><td>0.00e+00</td>
+            <td>0.00e+00</td><td><details><summary>表示</summary>25617.41 28877.16 18654.25 17495.32 17394.15 17441.17 18028.11 18097.86 18477.68 18179.74 18164.35 18362.00 17913.23 17913.64 17980.97</details></td></tr><tr><td>8</td><td>基準</td>
+            <td><div class="bar" style="--w:2.86%">648.4</div></td>
+            <td>—</td><td>68.9</td><td>3158.69</td>
+            <td>488.36</td><td>2.24e-08</td>
+            <td>0.00e+00</td><td><details><summary>表示</summary>3224.98 3211.42 3215.66 2336.04 2303.43 2333.04 2192.55 2183.96 2699.57 3231.97 3158.69 3299.09 3482.97 3373.21 2275.51</details></td></tr><tr><td>16</td><td>基準</td>
+            <td><div class="bar" style="--w:5.56%">1,258.9</div></td>
+            <td>—</td><td>61.1</td><td>1626.82</td>
+            <td>68.30</td><td>2.24e-08</td>
+            <td>9.31e-10</td><td><details><summary>表示</summary>1572.59 1536.82 1666.16 1585.82 1626.82 1671.39 1711.20 1609.94 1631.57 1677.76 1736.76 1683.84 1525.58 1528.70 1530.76</details></td></tr><tr><td>32</td><td>基準</td>
+            <td><div class="bar" style="--w:12.86%">2,911.8</div></td>
+            <td>—</td><td>65.4</td><td>703.34</td>
+            <td>111.02</td><td>2.24e-08</td>
+            <td>2.79e-09</td><td><details><summary>表示</summary>792.01 766.36 776.56 792.77 779.26 785.65 834.31 703.34 568.77 555.10 547.82 555.09 554.13 600.67 560.25</details></td></tr><tr><td>64</td><td>基準</td>
+            <td><div class="bar" style="--w:23.46%">5,311.1</div></td>
+            <td>—</td><td>73.7</td><td>385.61</td>
+            <td>36.96</td><td>2.24e-08</td>
+            <td>2.79e-09</td><td><details><summary>表示</summary>385.61 407.32 424.22 429.06 422.81 434.95 412.02 368.54 343.34 340.79 348.55 348.08 331.75 338.06 401.19</details></td></tr><tr><td>128</td><td>基準</td>
+            <td><div class="bar" style="--w:61.89%">14,010.3</div></td>
+            <td>—</td><td>103.2</td><td>146.18</td>
+            <td>15.61</td><td>2.24e-08</td>
+            <td>0.00e+00</td><td><details><summary>表示</summary>189.49 193.26 160.87 149.86 153.31 144.55 149.12 146.18 145.57 144.79 145.69 145.88 144.32 143.55 165.45</details></td></tr><tr><td>256</td><td>基準</td>
+            <td><div class="bar" style="--w:100.00%">22,636.4</div></td>
+            <td>—</td><td>148.7</td><td>90.47</td>
+            <td>1.68</td><td>2.24e-08</td>
+            <td>0.00e+00</td><td><details><summary>表示</summary>90.04 89.14 90.24 90.47 89.27 90.16 90.44 90.07 92.66 92.74 92.81 94.37 93.55 93.16 93.04</details></td></tr><tr><td>512</td><td>基準</td>
+            <td><div class="bar" style="--w:65.28%">14,776.0</div></td>
+            <td>—</td><td>293.8</td><td>138.60</td>
+            <td>1.59</td><td>2.24e-08</td>
+            <td>1.86e-09</td><td><details><summary>表示</summary>138.01 138.10 138.59 138.33 138.71 137.71 138.69 138.78 138.60 138.53 139.76 138.17 138.70 142.96 143.02</details></td></tr><tr><td>1024</td><td>基準</td>
+            <td><div class="bar" style="--w:56.83%">12,865.2</div></td>
+            <td>—</td><td>522.3</td><td>159.19</td>
+            <td>1.76</td><td>2.24e-08</td>
+            <td>1.86e-09</td><td><details><summary>表示</summary>159.16 158.95 159.33 159.18 158.85 159.23 159.40 159.15 159.05 158.51 159.24 159.19 160.48 163.51 164.87</details></td></tr></tbody></table></div>
+    <p>倍率は同じバッチの候補速度÷基準速度。各誤差は各環境内で先頭8対を逐次版と照合した値。</p></html>
