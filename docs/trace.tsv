@@ -17,3 +17,7 @@ W3	-	tests/test_workloads.py	test_W3
 B2	-	tests/test_cli.py	test_B2_subset
 B3	-	tests/test_cli.py	test_B3_benchmark
 D3	-	tests/test_prepare.py	test_D3
+P1	-	tests/test_prep.py	test_P1
+R1	-	tests/test_prep.py	test_R1
+H1	-	tests/test_prep.py	test_H1
+B4	-	tests/test_prep.py	test_B4
