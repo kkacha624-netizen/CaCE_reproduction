@@ -70,6 +70,10 @@ $CaCE(C_0, f, b) = \frac{1}{N}\sum\limits_{n\in{\{N\}}\backslash\{b\}}(E_g[f(I)|
 
 ## 使い方
 
+GitHub Actionsはpushとpull requestで、Linux CPU版とWindows CUDA版のPython依存関係を解決し、PyPIの既知の脆弱性情報と照合する。検出または監査失敗で該当ジョブが失敗する。Siriusの施設提供ROCm、OSパッケージ、GPUドライバー、Leanはこの監査の範囲外。
+
+2026-12-14の固定一覧 `requirements.txt` の事前監査では、`torch 2.8.0`、`filelock 4.2.4`、`setuptools 78.1.0` に計44件の報告があった（同一IDの重複を含むツール出力）。バージョン更新とGPUベンチマークの再検証は別途必要。
+
 ルートで実行。Linux CPU用の例（Python 3.12、Leanはelanでlean-toolchainを使用）。
 
 ```bash
