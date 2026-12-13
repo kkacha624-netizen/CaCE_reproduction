@@ -10,3 +10,4 @@ data/
 *.pth
 *.safetensors
 .deps-cu130/
+*.zip
