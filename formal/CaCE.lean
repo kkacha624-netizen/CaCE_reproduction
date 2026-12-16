@@ -34,5 +34,9 @@ theorem reverseSign (xs : List Row) : total (xs.map Prod.swap) = - total xs := b
 #print axioms split
 #print axioms unchanged
 #print axioms reverseSign
+theorem foldedChannel (a w x b m t : Int) :
+    a * (w * x + b - m) + t = a * w * x + (a * (b - m) + t) := by
+  rw [Int.add_sub_assoc, Int.mul_add, Int.mul_assoc, Int.add_assoc]
+
 end CaCE
 

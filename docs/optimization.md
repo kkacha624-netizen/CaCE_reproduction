@@ -119,3 +119,17 @@ python -m cace.report --baseline original --candidate folded --batches 512 --out
 ```
 
 採用候補は全件検査を通り、往復とも基準より中央値が短く、ピークが割当に収まる方式。差が試行のばらつき程度なら再測定する。最後に第3節でバッチを再探索する。実装変更で最適なサイズも動き得る。現時点で実装済みなのは集計と基準測定まで。
+
+## 7　Conv-BN Fusion の比較を実行する（F1 実装済み）
+
+第6節の計画のうち融合を実装した。ROCm GPU 1台での測定には[比較スクリプト](../scripts/fusion.sh)を使う。手元のCPUで試す場合は以下を実行する。
+
+```bash
+export PYTHONPATH=src OMP_NUM_THREADS=1
+python -m cace.prepare --check
+python -m cace --dataset colored-mnist --model resnet100 --device cpu --mode benchmark --pairs 17 --check-pairs 17 --batch 7 --warmup 2 --repeat 7 --fusion-order original-first
+```
+
+末尾を fused-first に替えて逆順を測る。各JSONに元版 batch と融合版 fused が入る。speedup は両 median_s の比で1超が短縮。fusion_errors の max_abs は両版の全確率の最大差、effect_error は全対のCaCE差。serial_ 接頭辞は融合版と元版逐次との差。最上位の誤差は元版バッチと逐次との差。今回の精度は未学習モデルの数値一致を指す。分類正解率は測定しない。
+
+fold_s は一度の変換時間。両モデル常駐時の各 peak_bytes と、変換時の追加ピーク fold_extra_peak_bytes を区別する。共通入力は計時前に転送済み。GPUへの転送改善は別に評価する。--trace を併用すると融合側を記録する。通常版のトレースは同じ条件で --fusion-order とその値を外して別名に出力する。
