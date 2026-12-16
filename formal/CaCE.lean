@@ -38,5 +38,12 @@ theorem foldedChannel (a w x b m t : Int) :
     a * (w * x + b - m) + t = a * w * x + (a * (b - m) + t) := by
   rw [Int.add_sub_assoc, Int.mul_add, Int.mul_assoc, Int.add_assoc]
 
+theorem compileSaving (n b c d : Int) :
+    d + n * c < n * b ↔ d < n * (b - c) := by
+  rw [Int.mul_sub]
+  omega
+
+example : (12 : Int) + 4 * 30 < 4 * 34 := by decide
+
 end CaCE
 
