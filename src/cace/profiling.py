@@ -6,11 +6,11 @@ from tempfile import TemporaryDirectory
 import torch
 from torch.profiler import ProfilerActivity, profile, record_function
 
-from .engine import predict
+from .engine import _forward, predict
 from .metrics import effect
 
 
-def capture(model, host, device, batch, classes, path):
+def capture(model, host, device, batch, classes, path, *, forward=_forward):
     path = Path(path)
     if path.exists():
         raise FileExistsError(path)
@@ -22,7 +22,7 @@ def capture(model, host, device, batch, classes, path):
         with record_function("transfer"):
             x = host.to(device)
         with record_function("predict"):
-            out = predict(model, x, batch, classes)
+            out = predict(model, x, batch, classes, forward=forward)
         with record_function("sync"):
             if device == "cuda":
                 torch.cuda.synchronize()

@@ -29,8 +29,8 @@ def serial(model, x, classes=2):
 
 
 @torch.inference_mode()
-def predict(model, x, batch, classes=2):
+def predict(model, x, batch, classes=2, *, forward=_forward):
     _check(model, x)
     if type(batch) is not int or batch <= 0:
         raise ValueError("expected positive batch size")
-    return _finish([_forward(model, part, classes) for part in x.split(batch)])
+    return _finish([forward(model, part, classes) for part in x.split(batch)])
