@@ -1,4 +1,5 @@
 .deps/
+/.local/
 .venv/
 .lake/
 __pycache__/
