@@ -15,3 +15,4 @@ data/
 *.safetensors
 .deps-cu130/
 *.zip
+jobs/execution.log
