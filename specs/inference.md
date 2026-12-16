@@ -47,3 +47,5 @@ ResNet100 の benchmark で fusion-order を指定した場合のみ、同一入
 ## C1　コンパイル候補（実験）
 
 ResNet100 benchmark で --compile-order を選ぶと、元モデルの通常バッチと Inductor fullgraph の候補（--fold-before-compile 指定時は先にF1）を同一入力で指定順に計時する。元の逐次参照に対するB2と、両版間の全件I1を検査。準備と初回全件推論の合計は反復から除外する。グラフ分断や生成失敗を成功扱いしない。
+
+運用上の出力規約　テンプレートは起動ごとに runs/job.XXXXXXXX を新規作成し、標準出力・標準エラーを execution.log に保存する。study.py は CACE_RUN_DIR があればその下に方式ごとの新規ディレクトリを作り、未設定なら従来通り作業ディレクトリを使う。

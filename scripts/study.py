@@ -1,6 +1,7 @@
 """Run each comparison in a fresh process on one allocated GPU."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -31,7 +32,7 @@ def main():
     if not torch.version.hip or torch.cuda.device_count() != 1:
         raise SystemExit("Expected one visible ROCm GPU")
     subprocess.run([sys.executable, "-m", "cace.prepare", "--check"], check=True)
-    folder = Path(tempfile.mkdtemp(prefix=variant + ".", dir="."))
+    folder = Path(tempfile.mkdtemp(prefix=variant + ".", dir=os.getenv("CACE_RUN_DIR", ".")))
     print("Results:", folder, flush=True)
     key = "fused" if variant == "fusion" else "compiled"
     option = "--fusion-order" if variant == "fusion" else "--compile-order"
