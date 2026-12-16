@@ -3,7 +3,6 @@
 .lake/
 __pycache__/
 *.pyc
-runs/
 .ruff_cache/
 data/
 *.pt
