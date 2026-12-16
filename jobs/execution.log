@@ -1,0 +1,708 @@
+/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+PyTorch: 2.14.0+rocm10.1.0
+ROCm: 7.16.26385
+GPU available: True
+GPU count: 1
+GPU: AMD Instinct MI300A
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
+new Experiment
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ eco ==START==
+/var/spool/pbs/mom_priv/jobs/58450.pbs.SC: 行 16: eco: コマンドが見つかりません
+++ echo 'ERROR: line=16, exit_code=127, command=eco "==START=="'
+ERROR: line=16, exit_code=127, command=eco "==START=="
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo ==START==
+==START==
++ cd experiment
++ sha256sum -c CHECKSUMS.sha256
+README.md: 完了
+VERSION: 完了
+data/t10k-images-idx3-ubyte.gz: 完了
+docs/adr.md: 完了
+docs/benchmark.md: 完了
+docs/field.md: 完了
+docs/recheck/128.json: 完了
+docs/recheck/256.json: 完了
+docs/recheck/512.json: 完了
+docs/recheck/compare.json: 完了
+docs/results/balanced.json: 完了
+docs/results/biased.json: 完了
+docs/results/cpu.json: 完了
+docs/results/heavy.json: 完了
+docs/results/heavy512.json: 完了
+docs/review.md: 完了
+docs/rtx213.html: 完了
+docs/rtx213/1.json: 完了
+docs/rtx213/1024.json: 完了
+docs/rtx213/128.json: 完了
+docs/rtx213/16.json: 完了
+docs/rtx213/256.json: 完了
+docs/rtx213/32.json: 完了
+docs/rtx213/512.json: 完了
+docs/rtx213/64.json: 完了
+docs/rtx213/8.json: 完了
+docs/sirius.md: 完了
+docs/sirius/bars-resnet.json: 完了
+docs/sirius/digit-mlp.json: 完了
+docs/sirius/equal.json: 完了
+docs/sirius/fixed.json: 完了
+docs/sirius/sirius128.json: 完了
+docs/sirius/sirius32.json: 完了
+docs/trace.tsv: 完了
+docs/versions.html: 完了
+formal/CaCE.lean: 完了
+formal/Reference.lean: 完了
+formal/metrics.md: 完了
+lake-manifest.json: 完了
+lakefile.toml: 完了
+lean-toolchain: 完了
+requirements-cpu.txt: 完了
+requirements-cuda.txt: 完了
+requirements.txt: 完了
+scripts/audit_requirements.py: 完了
+scripts/sirius.sh: 完了
+specs/datasets.md: 完了
+specs/inference.md: 完了
+specs/models.md: 完了
+src/cace/__init__.py: 完了
+src/cace/__main__.py: 完了
+src/cace/bars.py: 完了
+src/cace/bundle.py: 完了
+src/cace/engine.py: 完了
+src/cace/metrics.py: 完了
+src/cace/prepare.py: 完了
+src/cace/profiling.py: 完了
+src/cace/report.py: 完了
+src/cace/workloads.py: 完了
+tests/conformance/check.py: 完了
+tests/test_cli.py: 完了
+tests/test_engine.py: 完了
+tests/test_evidence.py: 完了
+tests/test_metrics.py: 完了
+tests/test_prep.py: 完了
+tests/test_prepare.py: 完了
+tests/test_workloads.py: 完了
++ export PYTHONPATH=src OMP_NUM_THREADS=1
++ PYTHONPATH=src
++ OMP_NUM_THREADS=1
++ python -m cace.prepare --check
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ python -c 'import torch; print(torch.__version__, torch.version.hip, torch.cuda.get_device_name())'
+2.14.0+rocm10.1.0 7.16.26385 AMD Instinct MI300A
++ python -m cace --sirius --device cuda --pairs 17 --batch 7 --repeat 2
+{
+  "options": {
+    "device": "cuda",
+    "sirius": true,
+    "dataset": "colored-mnist",
+    "model": "resnet100",
+    "heavy": false,
+    "red": [],
+    "seed": 42,
+    "pairs": 17,
+    "batch": 7,
+    "repeat": 2,
+    "warmup": 1,
+    "mode": "compare",
+    "check_pairs": null,
+    "order": "serial-first"
+  },
+  "images": 34,
+  "width": null,
+  "train_red_counts": null,
+  "classes": 10,
+  "dtype": "float32",
+  "parameters": 1607514,
+  "trained": false,
+  "model_sha256": "806b015a13a9c179e437fb6b52ab2bca6ff4d0237e7a72e292fa5bce7563bde2",
+  "input_sha256": "86346c9b220f62047acd1ed224977a0a7a0665588430410588b6c7c42194d634",
+  "python": "3.14.11",
+  "system": "Linux",
+  "torch": "2.14.0+rocm10.1.0",
+  "cuda": null,
+  "hip": "7.16.26385",
+  "hardware": "AMD Instinct MI300A",
+  "checked_pairs": 17,
+  "os_release": "5.14.0-687.42.1.el9_8.x86_64",
+  "visible_gpus": 1,
+  "commit": "e7343e98e46d8148bdc6d829a9ea9f373df8489a",
+  "serial": {
+    "seconds": [
+      0.25490299600642174,
+      0.25300806399900466
+    ],
+    "images_s": 133.88170755579432,
+    "peak_bytes": 91071488,
+    "red_mean": 0.09123223581734825,
+    "green_mean": 0.0912301785805646,
+    "median_s": 0.2539555300027132,
+    "min_s": 0.25300806399900466,
+    "max_s": 0.25490299600642174,
+    "stdev_s": 0.0009474660037085414,
+    "cace": -2.0572367836447324e-06,
+    "calls": 34
+  },
+  "batch": {
+    "seconds": [
+      0.03134024003520608,
+      0.030917025986127555
+    ],
+    "images_s": 1092.2419878942083,
+    "peak_bytes": 92109824,
+    "red_mean": 0.0912322353790788,
+    "green_mean": 0.0912301785805646,
+    "median_s": 0.031128633010666817,
+    "min_s": 0.030917025986127555,
+    "max_s": 0.03134024003520608,
+    "stdev_s": 0.00021160702453926206,
+    "cace": -2.0567985141978545e-06,
+    "calls": 5
+  },
+  "max_abs": 1.4901161193847656e-08,
+  "effect_error": 4.3826944687789716e-10
+}
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ BATCHES='128 256 512'
++ bash scripts/sirius.sh data --mode benchmark --pairs 1024 --check-pairs 8 --warmup 5 --repeat 15
+7.16.26385 AMD Instinct MI300A
+Reports in runs/sirius.8207bG
+batch  images/s  peak_MiB  max_abs
+  128   21218.3    123.17 1.49e-08
+  256   41228.3    141.54 1.49e-08
+  512   59884.6    178.28 1.49e-08
++ echo =====================END=====================
+=====================END=====================
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ OMP_NUM_THREADS=1
++ python -m cace --sirius --device cuda --pairs 64 --batch 128 --mode benchmark --trace runs/sirius.8207bG/trace-batch128.json
+USDT:2026-12-16 16:22:04 1585276:1585276 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-16 16:22:04 1585276:1585276 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{
+  "options": {
+    "device": "cuda",
+    "sirius": true,
+    "dataset": "colored-mnist",
+    "model": "resnet100",
+    "heavy": false,
+    "red": [],
+    "seed": 42,
+    "pairs": 64,
+    "batch": 128,
+    "repeat": 3,
+    "warmup": 1,
+    "mode": "benchmark",
+    "check_pairs": null,
+    "order": null
+  },
+  "images": 128,
+  "width": null,
+  "train_red_counts": null,
+  "classes": 10,
+  "dtype": "float32",
+  "parameters": 1607514,
+  "trained": false,
+  "model_sha256": "806b015a13a9c179e437fb6b52ab2bca6ff4d0237e7a72e292fa5bce7563bde2",
+  "input_sha256": "5d536d56c44cd0b28a447def2c2bb846ae13cacbf5a942fba2ccdf6b92aee6a9",
+  "python": "3.14.11",
+  "system": "Linux",
+  "torch": "2.14.0+rocm10.1.0",
+  "cuda": null,
+  "hip": "7.16.26385",
+  "hardware": "AMD Instinct MI300A",
+  "checked_pairs": 8,
+  "os_release": "5.14.0-687.42.1.el9_8.x86_64",
+  "visible_gpus": 1,
+  "commit": "e7343e98e46d8148bdc6d829a9ea9f373df8489a",
+  "batch": {
+    "seconds": [
+      0.007248630048707128,
+      0.00612806691788137,
+      0.006100215949118137
+    ],
+    "images_s": 20887.50036761232,
+    "peak_bytes": 111512064,
+    "red_mean": 0.0912906207377091,
+    "green_mean": 0.09126032493077219,
+    "median_s": 0.00612806691788137,
+    "min_s": 0.006100215949118137,
+    "max_s": 0.007248630048707128,
+    "stdev_s": 0.0005349239147103971,
+    "cace": -3.029580693691969e-05,
+    "calls": 1
+  },
+  "max_abs": 1.4901161193847656e-08,
+  "effect_error": 9.313225746154785e-10
+}
++ OMP_NUM_THREADS=1
++ python -m cace --sirius --device cuda --pairs 64 --batch 256 --mode benchmark --trace runs/sirius.8207bG/trace-batch256.json
+USDT:2026-12-16 16:22:15 1604755:1604755 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-16 16:22:15 1604755:1604755 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{
+  "options": {
+    "device": "cuda",
+    "sirius": true,
+    "dataset": "colored-mnist",
+    "model": "resnet100",
+    "heavy": false,
+    "red": [],
+    "seed": 42,
+    "pairs": 64,
+    "batch": 256,
+    "repeat": 3,
+    "warmup": 1,
+    "mode": "benchmark",
+    "check_pairs": null,
+    "order": null
+  },
+  "images": 128,
+  "width": null,
+  "train_red_counts": null,
+  "classes": 10,
+  "dtype": "float32",
+  "parameters": 1607514,
+  "trained": false,
+  "model_sha256": "806b015a13a9c179e437fb6b52ab2bca6ff4d0237e7a72e292fa5bce7563bde2",
+  "input_sha256": "5d536d56c44cd0b28a447def2c2bb846ae13cacbf5a942fba2ccdf6b92aee6a9",
+  "python": "3.14.11",
+  "system": "Linux",
+  "torch": "2.14.0+rocm10.1.0",
+  "cuda": null,
+  "hip": "7.16.26385",
+  "hardware": "AMD Instinct MI300A",
+  "checked_pairs": 8,
+  "os_release": "5.14.0-687.42.1.el9_8.x86_64",
+  "visible_gpus": 1,
+  "commit": "e7343e98e46d8148bdc6d829a9ea9f373df8489a",
+  "batch": {
+    "seconds": [
+      0.006147815030999482,
+      0.005941922077909112,
+      0.0059431130066514015
+    ],
+    "images_s": 21537.53426137871,
+    "peak_bytes": 111512064,
+    "red_mean": 0.0912906207377091,
+    "green_mean": 0.09126032493077219,
+    "median_s": 0.0059431130066514015,
+    "min_s": 0.005941922077909112,
+    "max_s": 0.006147815030999482,
+    "stdev_s": 9.677938555506562e-05,
+    "cace": -3.029580693691969e-05,
+    "calls": 1
+  },
+  "max_abs": 1.4901161193847656e-08,
+  "effect_error": 9.313225746154785e-10
+}
++ OMP_NUM_THREADS=1
++ python -m cace --sirius --device cuda --pairs 64 --batch 512 --mode benchmark --trace runs/sirius.8207bG/trace-batch512.json
+USDT:2026-12-16 16:22:26 1608976:1608976 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-16 16:22:26 1608976:1608976 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{
+  "options": {
+    "device": "cuda",
+    "sirius": true,
+    "dataset": "colored-mnist",
+    "model": "resnet100",
+    "heavy": false,
+    "red": [],
+    "seed": 42,
+    "pairs": 64,
+    "batch": 512,
+    "repeat": 3,
+    "warmup": 1,
+    "mode": "benchmark",
+    "check_pairs": null,
+    "order": null
+  },
+  "images": 128,
+  "width": null,
+  "train_red_counts": null,
+  "classes": 10,
+  "dtype": "float32",
+  "parameters": 1607514,
+  "trained": false,
+  "model_sha256": "806b015a13a9c179e437fb6b52ab2bca6ff4d0237e7a72e292fa5bce7563bde2",
+  "input_sha256": "5d536d56c44cd0b28a447def2c2bb846ae13cacbf5a942fba2ccdf6b92aee6a9",
+  "python": "3.14.11",
+  "system": "Linux",
+  "torch": "2.14.0+rocm10.1.0",
+  "cuda": null,
+  "hip": "7.16.26385",
+  "hardware": "AMD Instinct MI300A",
+  "checked_pairs": 8,
+  "os_release": "5.14.0-687.42.1.el9_8.x86_64",
+  "visible_gpus": 1,
+  "commit": "e7343e98e46d8148bdc6d829a9ea9f373df8489a",
+  "batch": {
+    "seconds": [
+      0.006491668988019228,
+      0.0062502960208803415,
+      0.00621590600349009
+    ],
+    "images_s": 20479.03004471962,
+    "peak_bytes": 111512064,
+    "red_mean": 0.0912906207377091,
+    "green_mean": 0.09126032493077219,
+    "median_s": 0.0062502960208803415,
+    "min_s": 0.00621590600349009,
+    "max_s": 0.006491668988019228,
+    "stdev_s": 0.00012269601378925123,
+    "cace": -3.029580693691969e-05,
+    "calls": 1
+  },
+  "max_abs": 1.4901161193847656e-08,
+  "effect_error": 9.313225746154785e-10
+}
++ echo =====================END=====================
+=====================END=====================

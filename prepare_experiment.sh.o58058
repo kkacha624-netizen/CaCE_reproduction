@@ -1,0 +1,136 @@
+Archive:  sirius-kit.zip
+  inflating: experiment/README.md    
+  inflating: experiment/docs/adr.md  
+  inflating: experiment/docs/benchmark.md  
+  inflating: experiment/docs/field.md  
+  inflating: experiment/docs/recheck/128.json  
+  inflating: experiment/docs/recheck/256.json  
+  inflating: experiment/docs/recheck/512.json  
+  inflating: experiment/docs/recheck/compare.json  
+  inflating: experiment/docs/results/balanced.json  
+  inflating: experiment/docs/results/biased.json  
+  inflating: experiment/docs/results/cpu.json  
+  inflating: experiment/docs/results/heavy.json  
+  inflating: experiment/docs/results/heavy512.json  
+  inflating: experiment/docs/review.md  
+  inflating: experiment/docs/rtx213.html  
+  inflating: experiment/docs/rtx213/1.json  
+  inflating: experiment/docs/rtx213/1024.json  
+  inflating: experiment/docs/rtx213/128.json  
+  inflating: experiment/docs/rtx213/16.json  
+  inflating: experiment/docs/rtx213/256.json  
+  inflating: experiment/docs/rtx213/32.json  
+  inflating: experiment/docs/rtx213/512.json  
+  inflating: experiment/docs/rtx213/64.json  
+  inflating: experiment/docs/rtx213/8.json  
+  inflating: experiment/docs/sirius.md  
+  inflating: experiment/docs/sirius/bars-resnet.json  
+  inflating: experiment/docs/sirius/digit-mlp.json  
+  inflating: experiment/docs/sirius/equal.json  
+  inflating: experiment/docs/sirius/fixed.json  
+  inflating: experiment/docs/sirius/sirius128.json  
+  inflating: experiment/docs/sirius/sirius32.json  
+  inflating: experiment/docs/trace.tsv  
+  inflating: experiment/docs/versions.html  
+  inflating: experiment/formal/CaCE.lean  
+  inflating: experiment/formal/Reference.lean  
+  inflating: experiment/formal/metrics.md  
+  inflating: experiment/lake-manifest.json  
+  inflating: experiment/lakefile.toml  
+  inflating: experiment/lean-toolchain  
+  inflating: experiment/requirements-cpu.txt  
+  inflating: experiment/requirements-cuda.txt  
+  inflating: experiment/requirements.txt  
+  inflating: experiment/scripts/audit_requirements.py  
+  inflating: experiment/scripts/sirius.sh  
+  inflating: experiment/specs/datasets.md  
+  inflating: experiment/specs/inference.md  
+  inflating: experiment/specs/models.md  
+  inflating: experiment/src/cace/__init__.py  
+  inflating: experiment/src/cace/__main__.py  
+  inflating: experiment/src/cace/bars.py  
+  inflating: experiment/src/cace/bundle.py  
+  inflating: experiment/src/cace/engine.py  
+  inflating: experiment/src/cace/metrics.py  
+  inflating: experiment/src/cace/prepare.py  
+  inflating: experiment/src/cace/profiling.py  
+  inflating: experiment/src/cace/report.py  
+  inflating: experiment/src/cace/workloads.py  
+  inflating: experiment/tests/conformance/check.py  
+  inflating: experiment/tests/test_cli.py  
+  inflating: experiment/tests/test_engine.py  
+  inflating: experiment/tests/test_evidence.py  
+  inflating: experiment/tests/test_metrics.py  
+  inflating: experiment/tests/test_prep.py  
+  inflating: experiment/tests/test_prepare.py  
+  inflating: experiment/tests/test_workloads.py  
+  inflating: experiment/data/t10k-images-idx3-ubyte.gz  
+  inflating: experiment/VERSION      
+  inflating: experiment/CHECKSUMS.sha256  
+README.md: 完了
+VERSION: 完了
+data/t10k-images-idx3-ubyte.gz: 完了
+docs/adr.md: 完了
+docs/benchmark.md: 完了
+docs/field.md: 完了
+docs/recheck/128.json: 完了
+docs/recheck/256.json: 完了
+docs/recheck/512.json: 完了
+docs/recheck/compare.json: 完了
+docs/results/balanced.json: 完了
+docs/results/biased.json: 完了
+docs/results/cpu.json: 完了
+docs/results/heavy.json: 完了
+docs/results/heavy512.json: 完了
+docs/review.md: 完了
+docs/rtx213.html: 完了
+docs/rtx213/1.json: 完了
+docs/rtx213/1024.json: 完了
+docs/rtx213/128.json: 完了
+docs/rtx213/16.json: 完了
+docs/rtx213/256.json: 完了
+docs/rtx213/32.json: 完了
+docs/rtx213/512.json: 完了
+docs/rtx213/64.json: 完了
+docs/rtx213/8.json: 完了
+docs/sirius.md: 完了
+docs/sirius/bars-resnet.json: 完了
+docs/sirius/digit-mlp.json: 完了
+docs/sirius/equal.json: 完了
+docs/sirius/fixed.json: 完了
+docs/sirius/sirius128.json: 完了
+docs/sirius/sirius32.json: 完了
+docs/trace.tsv: 完了
+docs/versions.html: 完了
+formal/CaCE.lean: 完了
+formal/Reference.lean: 完了
+formal/metrics.md: 完了
+lake-manifest.json: 完了
+lakefile.toml: 完了
+lean-toolchain: 完了
+requirements-cpu.txt: 完了
+requirements-cuda.txt: 完了
+requirements.txt: 完了
+scripts/audit_requirements.py: 完了
+scripts/sirius.sh: 完了
+specs/datasets.md: 完了
+specs/inference.md: 完了
+specs/models.md: 完了
+src/cace/__init__.py: 完了
+src/cace/__main__.py: 完了
+src/cace/bars.py: 完了
+src/cace/bundle.py: 完了
+src/cace/engine.py: 完了
+src/cace/metrics.py: 完了
+src/cace/prepare.py: 完了
+src/cace/profiling.py: 完了
+src/cace/report.py: 完了
+src/cace/workloads.py: 完了
+tests/conformance/check.py: 完了
+tests/test_cli.py: 完了
+tests/test_engine.py: 完了
+tests/test_evidence.py: 完了
+tests/test_metrics.py: 完了
+tests/test_prep.py: 完了
+tests/test_prepare.py: 完了
+tests/test_workloads.py: 完了
