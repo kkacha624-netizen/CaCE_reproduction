@@ -77,6 +77,7 @@ def main():
     parser.add_argument("--trace", help="export one additional pass to a new Chrome Trace file")
     parser.add_argument("--mode", choices=["compare", "benchmark"], default="compare")
     parser.add_argument("--check-pairs", type=int)
+    parser.add_argument("--fusion-order", choices=["original-first", "fused-first"])
     parser.add_argument("--order", choices=["serial-first", "batch-first"])
     a = parser.parse_args()
     if a.warmup < 0:
@@ -94,6 +95,8 @@ def main():
             parser.error("expected 1 <= check-pairs <= pairs")
     try:
         a.dataset, a.model = resolve(a.sirius, a.dataset, a.model)
+        if a.fusion_order and (a.model != "resnet100" or a.mode != "benchmark"):
+            parser.error("--fusion-order requires ResNet100 benchmark")
         bars_mlp = (a.dataset, a.model) == ("bars", "mlp")
         if a.heavy and not bars_mlp:
             parser.error("--heavy requires bars + mlp")
@@ -153,7 +156,42 @@ def main():
 
     if a.mode == "benchmark":
         baseline = serial(model, subset(x, checked), classes).cpu()
-        full, report["batch"] = measure(run_batch, a.repeat, gpu, a.warmup)
+        if a.fusion_order:
+            from .fusion import fold
+
+            if gpu:
+                torch.cuda.synchronize()
+                allocated = torch.cuda.memory_allocated()
+                torch.cuda.reset_peak_memory_stats()
+            start = time.perf_counter()
+            fused = fold(model)
+            if gpu:
+                torch.cuda.synchronize()
+            report["fold_s"] = time.perf_counter() - start
+            report["fold_extra_peak_bytes"] = torch.cuda.max_memory_allocated() - allocated if gpu else None
+            report["fused_sha256"] = digest(fused.state_dict())
+
+            def run_fused():
+                return predict(fused, x, a.batch, classes)
+
+            methods = [("batch", run_batch), ("fused", run_fused)]
+            if a.fusion_order == "fused-first":
+                methods.reverse()
+            outputs = {}
+            for name, fn in methods:
+                outputs[name], report[name] = measure(fn, a.repeat, gpu, a.warmup)
+            full, candidate = outputs["batch"], outputs["fused"]
+            sample = subset(candidate, checked)
+            errors = dict(max_abs=(full - candidate).abs().max().item(),
+                          effect_error=abs(contrast(full) - contrast(candidate)),
+                          serial_max_abs=(baseline - sample).abs().max().item(),
+                          serial_effect_error=abs(contrast(baseline) - contrast(sample)))
+            if max(errors.values()) > 1e-5:
+                raise RuntimeError(f"fusion mismatch: {errors}")
+            report["fusion_errors"] = errors
+            report["speedup"] = report["batch"]["median_s"] / report["fused"]["median_s"]
+        else:
+            full, report["batch"] = measure(run_batch, a.repeat, gpu, a.warmup)
         batched = subset(full, checked)
     else:
         methods = [("serial", run_serial), ("batch", run_batch)]
@@ -171,7 +209,7 @@ def main():
         raise RuntimeError(f"inference mismatch: {report['max_abs']}, {report['effect_error']}")
     if a.trace:
         from .profiling import capture
-        capture(model, host, a.device, a.batch, classes, a.trace)
+        capture(fused if a.fusion_order else model, host, a.device, a.batch, classes, a.trace)
     print(json.dumps(report, indent=2, allow_nan=False))
 
 
