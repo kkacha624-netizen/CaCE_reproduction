@@ -1,0 +1,134 @@
+Job output: /home/EDU6/de_yuto/CaCE_reproduction/runs/job.kUMx22uV
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ export OMP_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ python -m cace.prepare --check
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ python -m scripts.campaign
+Running reference
+Running default-nchw-fp32-copy
+USDT:2026-12-17 16:12:53 3318191:3318191 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:12:53 3318191:3318191 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 16:12:58 3318191:3318191 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:12:58 3318191:3318191 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Running search
+USDT:2026-12-17 16:16:54 3320980:3320980 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:16:55 3320980:3320980 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 16:17:00 3320980:3320980 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:17:00 3320980:3320980 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Running fusion
+USDT:2026-12-17 16:17:56 3326840:3326840 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:17:56 3326840:3326840 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Running graphcompiled
+Running graph
+Running normal-nchw-bf16-copy
+USDT:2026-12-17 16:20:39 3329326:3329326 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:20:40 3329326:3329326 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 16:20:45 3329326:3329326 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:20:45 3329326:3329326 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Running default-nchw-bf16-copy
+USDT:2026-12-17 16:21:24 3331875:3331875 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:21:24 3331875:3331875 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 16:21:28 3331875:3331875 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:21:29 3331875:3331875 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Running find-nchw-bf16-copy
+USDT:2026-12-17 16:22:25 3332490:3332490 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:22:25 3332490:3332490 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 16:22:30 3332490:3332490 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:22:30 3332490:3332490 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Running noigemm-nchw-bf16-copy
+USDT:2026-12-17 16:28:50 3333775:3333775 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:28:53 3333775:3333775 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 16:30:02 3333775:3333775 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 16:30:05 3333775:3333775 SyncActivityProfilerHandler.cpp:46] profiler_stop
++ echo =====================END=====================
+=====================END=====================
