@@ -2,6 +2,7 @@
 /.local/
 /jobs/compile.sh
 /jobs/sweep.sh
+/jobs/large.sh
 /runs/job.*/
 /compile.??????*/
 /combined.??????*/

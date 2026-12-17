@@ -116,7 +116,7 @@ def run(folder):
                 times = {key + "_ms": 1000 * statistics.median(p[key] for p in phases)
                          for key in ("transfer", "predict", "readback", "contrast", "total")}
                 metrics = analyze(trace)
-                profiles.append(dict(batch=size, method=method, **times,
+                profiles.append(dict(batch=size, method=method, **times, gpu_status=metrics["gpu_status"],
                                      trace_predict_ms=metrics["predict_ms"], kernels=metrics["kernels"],
                                      busy_ms=metrics["busy_ms"], gaps_ms=metrics["gaps_ms"],
                                      longest_gap_ms=metrics["longest_gap_ms"], streams=metrics["streams"],
