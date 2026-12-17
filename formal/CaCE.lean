@@ -45,5 +45,10 @@ theorem compileSaving (n b c d : Int) :
 
 example : (12 : Int) + 4 * 30 < 4 * 34 := by decide
 
+theorem kernelSpan (start stop covered : Int) :
+    covered + (stop - start - covered) = stop - start := by omega
+
+example : (101 : Int) * 100 ≤ 100 * 101 ∧ 102 * 100 > 100 * 101 := by decide
+
 end CaCE
 

@@ -10,9 +10,11 @@ import tempfile
 import torch
 
 
-def run_case(folder, label, args, smoke=False):
+def run_case(folder, label, args, smoke=False, *, batch=512):
     tmp = folder / (label + ".tmp")
-    pairs, batch, warmup, repeat = (17, 7, 1, 2) if smoke else (1024, 512, 5, 15)
+    pairs, warmup, repeat = (17, 1, 2) if smoke else (1024, 5, 15)
+    if smoke:
+        batch = 7
     cmd = [sys.executable, "-m", "cace", "--dataset", "colored-mnist", "--model", "resnet100",
            "--device", "cuda", "--mode", "benchmark", "--seed", "42", "--pairs", str(pairs),
            "--check-pairs", str(pairs), "--batch", str(batch), "--warmup", str(warmup),
