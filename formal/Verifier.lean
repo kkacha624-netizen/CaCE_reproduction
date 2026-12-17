@@ -70,4 +70,117 @@ example : agrees (10^88 + 1) 0 1 = false := by decide +kernel
 
 #print axioms agrees_iff
 #print axioms accept_iff
+-- Binary32 probability domain. Encoding fields have widths 1, 8 and 23.
+def pack (s e f : Nat) := s * 2147483648 + e * 8388608 + f
+
+def allowed (s e f : Nat) : Prop :=
+  (e = 0 ∧ f = 0) ∨ (s = 0 ∧ (e < 127 ∨ (e = 127 ∧ f = 0)))
+
+theorem fields (b : Nat) (h : b < 2^32) :
+    let s := b / 2147483648
+    let e := b / 8388608 % 256
+    let f := b % 8388608
+    s < 2 ∧ e < 256 ∧ f < 8388608 ∧ pack s e f = b := by
+  dsimp [pack]
+  omega
+
+theorem domain (s e f : Nat) (hs : s < 2) (he : e < 256) (hf : f < 8388608) :
+    (decode (pack s e f)).isSome = true ↔ allowed s e f := by
+  unfold decode pack allowed
+  simp only [beq_iff_eq]
+  split
+  · simp only [Option.isSome_some, true_iff]
+    omega
+  · split
+    · simp
+      omega
+    · split <;> simp <;> omega
+
+theorem tiny (f : Nat) (hf : f < 8388608) : decode (pack 0 0 f) = some f := by
+  simp [pack, decode, hf, show f ≠ 2147483648 by omega,
+    show ¬f > 1065353216 by omega]
+
+theorem normal (e f : Nat) (he : 0 < e) (hf : f < 8388608)
+    (ha : allowed 0 e f) :
+    ∃ k, decode (pack 0 e f) = some k ∧
+      k * 2^(150-e) = (8388608 + f) * unit := by
+  unfold allowed at ha
+  have hb : pack 0 e f ≤ 1065353216 := by unfold pack; omega
+  have hl : 8388608 ≤ pack 0 e f := by unfold pack; omega
+  have hq : pack 0 e f / 8388608 = e := by unfold pack; omega
+  have hr : pack 0 e f % 8388608 = f := by unfold pack; omega
+  refine ⟨(8388608 + f) * 2^(e-1), ?_, ?_⟩
+  · simp [decode, show pack 0 e f ≠ 2147483648 by omega,
+      Nat.not_lt.mpr hb, Nat.not_lt.mpr hl, hq, hr]
+  · rw [Nat.mul_assoc, ← Nat.pow_add, show e-1+(150-e) = 149 by omega]
+    rfl
+
+example : decode (pack 1 0 0) = some 0 := by decide
+example : decode (pack 0 127 1) = none := by decide
+
+def binary32Spec (s e f k : Nat) : Prop :=
+  allowed s e f ∧
+  (if e = 0 then k = f else k * 2^(150-e) = (8388608 + f) * unit)
+
+theorem decode_iff (b k : Nat) (h : b < 2^32) :
+    decode b = some k ↔ binary32Spec (b / 2147483648) (b / 8388608 % 256)
+      (b % 8388608) k := by
+  obtain ⟨hs, he, hf, eq⟩ := fields b h
+  conv => lhs; rw [← eq]
+  generalize b / 2147483648 = s at *
+  generalize b / 8388608 % 256 = e at *
+  generalize b % 8388608 = f at *
+  have hd := domain s e f hs he hf
+  unfold binary32Spec
+  by_cases ha : allowed s e f
+  · simp only [ha, true_and]
+    by_cases hz : e = 0
+    · subst e
+      simp only [if_pos rfl]
+      by_cases pos : s = 0
+      · rw [pos, tiny f hf]
+        simp [eq_comm]
+      · have h1 : s = 1 := by omega
+        have h0 : f = 0 := by unfold allowed at ha; omega
+        rw [h1, h0, show decode (pack 1 0 0) = some 0 by decide]
+        simp [eq_comm]
+    · have pos : s = 0 := by unfold allowed at ha; omega
+      subst s
+      obtain ⟨v,hv,hm⟩ := normal e f (by omega) hf ha
+      rw [hv, if_neg hz, ← hm, Nat.mul_right_cancel_iff (by exact Nat.pow_pos (by decide))]
+      simp [eq_comm]
+  · have hn := mt hd.mp ha
+    cases ho : decode (pack s e f) <;> simp_all
+
+-- A sorted sweep adds only the part beyond the previous covered end.
+def extra (stop left right : Int) := max 0 (right - max left stop)
+def idle (stop left : Int) := max 0 (left - stop)
+
+theorem extension (stop left right : Int) (h : left ≤ right) :
+    extra stop left right + idle stop left = max stop right - stop ∧
+    0 ≤ extra stop left right ∧ extra stop left right ≤ right-left := by
+  unfold extra idle
+  omega
+
+theorem sweepInvariant (first stop busy gaps left right : Int)
+    (inv : busy + gaps = stop-first) (h : left ≤ right) :
+    (busy + extra stop left right) + (gaps + idle stop left) =
+    max stop right - first := by
+  have hd := (extension stop left right h).1
+  omega
+
+theorem historyBound (s p r w : Nat) (hs : s ≤ 34) (hp : p ≤ 17)
+    (hr : r ≤ 3) (hw : w ≤ 8) : 1 + (s+p+r*w) ≤ 76 :=
+  Nat.add_le_add_left (CaCE.K3.searchBound s p r w hs hp hr hw) 1
+
+#print axioms normal
+#print axioms decode_iff
+#print axioms domain
+#print axioms sweepInvariant
+theorem centerIndex (k : Nat) : (2*k+1)/2 = k ∧ (2*k+1)-1-k = k := by omega
+
+theorem pipelineSum (a b c d e : Int) :
+    (b-a) + (c-b) + (d-c) + (e-d) = e-a := by omega
+
+example : (15 : Nat)/2 = 7 ∧ (5 : Nat)/2 = 2 := by decide
 end Verify

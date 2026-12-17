@@ -232,6 +232,16 @@ K3の `python -m scripts.campaign` は計測区間外に検査ファイルを自
 
 [定理](formal/Verifier.lean) の accept_iff は差のリストとCaCE差の分子を受け取り、整数判定がI1の両条件と同値であることを証明する。agrees_iff は報告値との許容差1e-12を検査する。 [検証器](formal/Verify.lean) はFP32を共通分母 2^149 の整数に復号し、赤・緑ごとの第0クラスの和からCaCEを計算する。報告値は小数点以下100桁まで扱う。入力JSONの真正性、復号器・集計実装全体と仕様の対応、GPUが指定の重みで実際に計算したことは証明の対象外。
 
+### K3の探索とプロファイルを手元のLeanで検証する
+
+下記の `DIR` を回収した campaign ディレクトリに置き換える。コマンドと保証範囲は[検証手順](docs/verification.md)を参照。
+
+```sh
+lake build
+lake env lean --run formal/Audit.lean history DIR
+lake env lean --run formal/Audit.lean profile DIR/profile-4096-fusion.trace.json
+```
+
 ## ハッカソン当日の準備
 
 [持ち込みZIPの作成、プロファイリング、性能比較](docs/field.md) を参照。

@@ -11,7 +11,7 @@ import torch
 
 from cace.__main__ import measure
 from cace.engine import _forward, predict
-from cace.evidence import record
+from cace.evidence import bits, record, write
 from .large import diagnose, save
 from .layers import names, report, selected
 from .layout import BATCH, accuracy, inputs, summarize, worker
@@ -86,12 +86,17 @@ def benchmark(folder, name, ref, calls):
 
 def search(folder, model, x, ref):
     trials = []
+    evidence = folder / "trials"
+    evidence.mkdir()
+    write(evidence / "serial.evidence.json", bits(ref))
 
     def evaluate(keys, phase):
         candidate = selected(model, keys).cuda()
         out, stats = measure(lambda: predict(candidate, x, BATCH, 10), 3, True, 1)
-        row = dict(phase=phase, keys=keys, ms=1000*stats["median_s"],
+        row = dict(phase=phase, keys=keys, ms=1000*stats["median_s"], cace=stats["cace"],
                    seconds=stats["seconds"], **accuracy(ref, out))
+        row["mean_abs"] = (ref.double() - out.double()).abs().mean().item()
+        write(evidence / f"{len(trials)}.evidence.json", dict(trial=row, output=bits(out)))
         trials.append(row)
         save(folder / "search.json", trials)
         return row

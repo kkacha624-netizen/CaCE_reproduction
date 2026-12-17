@@ -7,6 +7,7 @@ import torch
 
 from scripts.large import batches, check, window
 from scripts.profile_summary import analyze
+from tests.test_audit import audit
 
 
 class Large(unittest.TestCase):
@@ -20,8 +21,11 @@ class Large(unittest.TestCase):
             path = Path(folder) / "trace.json"
             path.write_text(json.dumps(dict(traceEvents=events)))
             result = analyze(path)
-            self.assertEqual(result["kernels"], 4)
-            self.assertEqual(result["predict_ms"], 0.04)
+            lean = json.loads(audit("aggregate", path))
+            self.assertEqual(lean["kernels"], 4)
+            self.assertEqual(lean["predict_ms"], 0.04)
+            self.assertEqual(result["kernels"], lean["kernels"])
+            self.assertEqual(result["predict_ms"], lean["predict_ms"])
 
     def test_windows(self):
         x = torch.arange(12).reshape(12, 1)
@@ -37,9 +41,12 @@ class Large(unittest.TestCase):
             path.write_text(json.dumps(dict(traceEvents=events)))
             summary = analyze(path)
             self.assertIsNone(summary["kernels"])
+            self.assertIsNone(json.loads(audit("aggregate", path))["kernels"])
             self.assertEqual(summary["cpu_predict_ms"], 0.2)
             events.append(dict(cat="kernel", name="test", ts=20, dur=50, args={"stream": 0}))
             path.write_text(json.dumps(dict(traceEvents=events)))
             self.assertEqual(analyze(path)["kernels"], 1)
+            path = Path(folder) / "demo.isolated.json"
             path.write_text(json.dumps(dict(traceEvents=events[1:])))
             self.assertEqual(analyze(path, isolated=True)["gpu_status"], "isolated")
+            self.assertEqual(json.loads(audit("aggregate", path))["gpu_status"], "isolated")
