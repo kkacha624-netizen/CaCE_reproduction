@@ -1,5 +1,5 @@
 import json
-import statistics
+from tests.test_verify import verify
 import unittest
 from pathlib import Path
 
@@ -16,19 +16,8 @@ class Evidence(unittest.TestCase):
         self.assertEqual(runs["balanced"]["input_sha256"], runs["biased"]["input_sha256"])
         self.assertEqual(runs["fixed"]["train_red_counts"], [230, 26])
         self.assertEqual(runs["equal"]["train_red_counts"], [128, 128])
-        for name, data in runs.items():
-            with self.subTest(name=name):
-                self.assertEqual(data["images"], 2 * data["options"]["pairs"])
-                self.assertLessEqual(data["max_abs"], 1e-5)
-                self.assertLessEqual(data["effect_error"], 1e-5)
-                self.assertAlmostEqual(abs(data["serial"]["cace"] - data["batch"]["cace"]),
-                                       data["effect_error"])
-                for mode in ("serial", "batch"):
-                    m = data[mode]
-                    self.assertAlmostEqual(m["green_mean"] - m["red_mean"], m["cace"], delta=1e-12)
-                    self.assertEqual(len(m["seconds"]), data["options"]["repeat"])
-                    self.assertAlmostEqual(data["images"] / statistics.median(m["seconds"]),
-                                           m["images_s"])
+        verify("summary", *(p for folder in ("docs/results", "docs/sirius", "docs/rtx213")
+                            for p in Path(folder).glob("*.json")))
 
     def test_traceability(self):
         spec = Path("specs/inference.md").read_text(encoding="utf8")

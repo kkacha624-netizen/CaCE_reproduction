@@ -57,7 +57,7 @@ def inputs():
     return model, host, identity
 
 
-def worker(folder, reference, label, *, transform=None):
+def worker(folder, reference, label, *, transform=None, evidence=False):
     model, host, identity = inputs()
     if label == "reference":
         ref = serial(model.cuda(), host.cuda(), 10).cpu()
@@ -96,15 +96,23 @@ def worker(folder, reference, label, *, transform=None):
     wrapper_s = time.perf_counter() - start
     methods = {"original": forward, "compiled": compiled}
     results = {}
+    if evidence:
+        from cace.evidence import record
     for method, call in methods.items():
         fn = partial(predict, model, x, BATCH, 10, forward=call)
         out, timing = measure(fn, 1, True, 0)
         results[method] = dict(first_s=timing["median_s"], first_error=accuracy(ref, out))
+        if evidence:
+            record(folder, f"{label}-initial-{method}", ref, out,
+                   dict(cace=timing["cace"], **results[method]["first_error"]))
     for order in (list(methods), list(reversed(methods))):
         for method in order:
             fn = partial(predict, model, x, BATCH, 10, forward=methods[method])
             out, timing = measure(fn, 15, True, 5)
             results[method][order[0] + "_first"] = dict(**timing, **accuracy(ref, out))
+            if evidence:
+                record(folder, f"{label}-{order[0]}-first-{method}", ref, out,
+                       results[method][order[0] + "_first"])
     save(folder / (label + ".json"), dict(results=results, wrapper_s=wrapper_s,
          pin_s=pin_s, setup_s=setup_s, memory=memory, alias_verified=memory == "mapped",
          find_mode=os.getenv("MIOPEN_FIND_MODE"), benchmark=torch.backends.cudnn.benchmark,

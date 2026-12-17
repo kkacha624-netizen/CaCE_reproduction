@@ -2,19 +2,27 @@ import json
 import subprocess
 import sys
 import unittest
+import tempfile
+from pathlib import Path
+from tests.test_verify import verify
 
 
 class CLI(unittest.TestCase):
+    def checked_run(self, scope, *args):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "out.evidence.json"
+            out = subprocess.check_output([sys.executable, "-m", "cace", *args,
+                                           "--evidence", str(path)])
+            report = json.loads(out)
+            self.assertEqual(report, json.loads(path.read_text(encoding="utf8"))["report"])
+            self.assertIn(scope, verify(path))
+            return report
+
     def test_B1_report(self):
-        out = subprocess.check_output([sys.executable, "-m", "cace", "--pairs", "9",
-                                       "--batch", "4", "--repeat", "2"])
-        report = json.loads(out)
+        report = self.checked_run("FULL serial=9/9", "--pairs", "9", "--batch", "4", "--repeat", "2")
         self.assertEqual(report["images"], 18)
-        self.assertLessEqual(report["max_abs"], 1e-5)
-        self.assertLessEqual(report["effect_error"], 1e-5)
         for key in ("serial", "batch"):
             self.assertEqual(len(report[key]["seconds"]), 2)
-            self.assertGreater(report[key]["images_s"], 0)
             self.assertIsNone(report[key]["peak_bytes"])
 
     def test_B2_subset(self):
@@ -26,13 +34,9 @@ class CLI(unittest.TestCase):
             subset(p, 3)
 
     def test_B3_benchmark(self):
-        out = subprocess.check_output([sys.executable, "-m", "cace", "--mode", "benchmark",
-                                       "--pairs", "9", "--check-pairs", "2", "--batch", "4",
-                                       "--warmup", "0", "--repeat", "2"])
-        report = json.loads(out)
-        self.assertNotIn("serial", report)
-        self.assertEqual(report["checked_pairs"], 2)
-        self.assertEqual(report["batch"]["calls"], 5)
+        report = self.checked_run("PARTIAL serial=2/9", "--mode", "benchmark",
+                                  "--pairs", "9", "--check-pairs", "2", "--batch", "4",
+                                  "--warmup", "0", "--repeat", "2")
+        self.assertEqual(report["options"]["batch"], 4)
         self.assertEqual(len(report["batch"]["seconds"]), 2)
         self.assertGreaterEqual(report["batch"]["stdev_s"], 0)
-        self.assertLessEqual(report["max_abs"], 1e-5)

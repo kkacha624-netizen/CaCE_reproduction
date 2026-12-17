@@ -75,6 +75,7 @@ def main():
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=1)
     parser.add_argument("--trace", help="export one additional pass to a new Chrome Trace file")
+    parser.add_argument("--evidence", help="write final FP32 outputs for Lean to a new *.evidence.json")
     parser.add_argument("--pipeline-repeat", type=int, default=0,
                         help="additional synchronized transfer-through-contrast trials")
     parser.add_argument("--mode", choices=["compare", "benchmark"], default="compare")
@@ -85,6 +86,9 @@ def main():
     parser.add_argument("--fold-before-compile", action="store_true")
     parser.add_argument("--order", choices=["serial-first", "batch-first"])
     a = parser.parse_args()
+    evidence = a.evidence
+    if evidence and (not evidence.endswith(".evidence.json") or Path(evidence).exists()):
+        parser.error("expected a new *.evidence.json path")
     if a.pipeline_repeat < 0:
         parser.error("pipeline-repeat must be nonnegative")
     if a.warmup < 0:
@@ -135,6 +139,7 @@ def main():
     options = vars(a).copy()
     options.pop("data_dir")
     options.pop("trace")
+    options.pop("evidence")
     report = dict(options=options, images=len(x), width=width, train_red_counts=counts,
                   classes=classes, dtype="float32", parameters=sum(t.numel() for t in model.parameters()),
                   trained=trained, model_sha256=digest(model.state_dict()),
@@ -224,6 +229,7 @@ def main():
         for name, fn in methods:
             outputs[name], report[name] = measure(fn, a.repeat, gpu, a.warmup)
         baseline, batched = outputs["serial"], outputs["batch"]
+        full = batched
         report["serial"]["calls"] = len(x)
     report["batch"]["calls"] = (len(x) + a.batch - 1) // a.batch
     report["max_abs"] = (baseline - batched).abs().max().item()
@@ -237,6 +243,12 @@ def main():
     if a.trace:
         from .profiling import capture
         capture(candidate_model, host, a.device, a.batch, classes, a.trace, forward=forward)
+    if evidence:
+        from .evidence import bits, write
+        data = dict(schema="cace-v1", report=report, serial=bits(baseline), batch=bits(full))
+        if a.compile_order or a.fusion_order:
+            data[variant] = bits(candidate)
+        write(Path(evidence), data)
     print(json.dumps(report, indent=2, allow_nan=False))
 
 

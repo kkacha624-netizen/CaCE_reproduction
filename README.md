@@ -208,6 +208,30 @@ MNIST画像の入手手順と検証値は[実行ガイド](docs/sirius.md)を参
 
 通常のBARSでは全結合3層分類器を学習する。Sirius向けのColored-MNISTでは固定初期重みのResNet-100で推論性能を測る。モデル構成、学習条件、原論文との差分は [モデル仕様](specs/models.md) を参照。
 
+## Leanで実行結果を検査する
+
+上記の環境設定後、リポジトリ直下で実行する。Pythonのテストにも、指定版のLeanと `lake build` が必要。
+
+```sh
+lake build
+python -m cace --pairs 33 --batch 7 --evidence run.evidence.json
+lake env lean --run formal/Verify.lean run.evidence.json
+lake env lean --run formal/Verify.lean summary docs/results/cpu.json
+```
+
+新規の `*.evidence.json` に各方式の最終出力の全クラスをFP32ビット列で保存する。出力先は毎回変え、共有・コミットしない。検査はファイルを複数指定できる。エラーは非ゼロ終了。成功時の表示は次の通り。
+
+|表示|意味|
+|---|---|
+|FULL|逐次とバッチの全件を照合。最適化版がある場合はそれも検査|
+|PARTIAL|バッチ・最適化版の全件を集計し、逐次は表示された対数のみ照合|
+|SUMMARY ONLY|既存JSONの件数・平均差・誤差・時間等の整合性のみ。確率を復元した検証はできない|
+|K3 consistent, I1=true/false|K3の個別測定で再計算と記録が一致。false は精度不合格であり採用不可|
+
+K3の `python -m scripts.campaign` は計測区間外に検査ファイルを自動出力する。正常完走時は5設定×2方式×3出力と、探索後・融合・Graphの計10方式×2順序で計50ファイル。中間探索と各反復すべての出力は含まない。出力分の保存容量と総実行時間が増える。Leanは回収後の手元で実行する。
+
+[定理](formal/Verifier.lean) の accept_iff は差のリストとCaCE差の分子を受け取り、整数判定がI1の両条件と同値であることを証明する。agrees_iff は報告値との許容差1e-12を検査する。 [検証器](formal/Verify.lean) はFP32を共通分母 2^149 の整数に復号し、赤・緑ごとの第0クラスの和からCaCEを計算する。報告値は小数点以下100桁まで扱う。入力JSONの真正性、復号器・集計実装全体と仕様の対応、GPUが指定の重みで実際に計算したことは証明の対象外。
+
 ## ハッカソン当日の準備
 
 [持ち込みZIPの作成、プロファイリング、性能比較](docs/field.md) を参照。

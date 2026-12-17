@@ -1,9 +1,13 @@
 name = "bars"
-defaultTargets = ["CaCE"]
+defaultTargets = ["CaCE", "Verifier"]
 
 [leanOptions]
 warningAsError = true
 
 [[lean_lib]]
 name = "CaCE"
+srcDir = "formal"
+
+[[lean_lib]]
+name = "Verifier"
 srcDir = "formal"

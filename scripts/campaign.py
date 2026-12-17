@@ -11,6 +11,7 @@ import torch
 
 from cace.__main__ import measure
 from cace.engine import _forward, predict
+from cace.evidence import record
 from .large import diagnose, save
 from .layers import names, report, selected
 from .layout import BATCH, accuracy, inputs, summarize, worker
@@ -79,6 +80,7 @@ def benchmark(folder, name, ref, calls):
             output, stats = measure(calls[method], 15, True, 5)
             rows.append(dict(method=method, first=order[0], **stats, **accuracy(ref, output)))
             save(folder / (name + ".json"), rows)
+            record(folder, f"{name}-{order[0]}-first-{method}", ref, output, rows[-1])
     return rows
 
 
@@ -220,6 +222,6 @@ if __name__ == "__main__":
     else:
         task, path = sys.argv[1:]
         if task in SOLVERS or task == "reference":
-            worker(root, Path(path), task)
+            worker(root, Path(path), task, evidence=True)
         else:
             experiment(root, Path(path), task)
