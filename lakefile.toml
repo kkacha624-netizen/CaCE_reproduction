@@ -1,5 +1,5 @@
 name = "bars"
-defaultTargets = ["CaCE", "Verifier", "Checks", "Replay", "Profile"]
+defaultTargets = ["CaCE", "Verifier", "Checks", "Replay", "Profile", "K4"]
 
 [leanOptions]
 warningAsError = true
@@ -22,4 +22,8 @@ srcDir = "formal"
 
 [[lean_lib]]
 name = "Profile"
+srcDir = "formal"
+
+[[lean_lib]]
+name = "K4"
 srcDir = "formal"

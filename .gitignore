@@ -6,6 +6,7 @@
 /jobs/layout.sh
 /jobs/layers.sh
 /jobs/campaign.sh
+/jobs/k4.sh
 /runs/job.*/
 *.evidence.json
 /compile.??????*/
