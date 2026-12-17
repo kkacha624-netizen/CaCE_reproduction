@@ -1,0 +1,169 @@
+Job output: /home/EDU6/de_yuto/CaCE_reproduction/runs/job.5DRAJM33
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ export OMP_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ export TORCH_LOGS=recompiles
++ TORCH_LOGS=recompiles
++ python -m cace.prepare --check
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ python -m scripts.large
+Serial reference for 10000 pairs
+8192-512-original
+{'pairs': 8192, 'batch': 512, 'first': 'original', 'tail': 0, 'original_ms': 269.3577529862523, 'compiled_ms': 209.86605691723526, 'speedup': 1.2834745977644149, 'pairs_s': 39034.42090795404, 'first_compiled_s': 17.70686441590078, 'original_MiB': 307.45166015625, 'compiled_MiB': 307.45166015625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 3.54702933691442e-11}
+8192-1024-original
+V1217 11:35:07.358000 2673122 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 11:35:07.358000 2673122 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 11:35:07.358000 2673122 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 512, actual 1024
+{'pairs': 8192, 'batch': 1024, 'first': 'original', 'tail': 0, 'original_ms': 218.5928588733077, 'compiled_ms': 179.78047905489802, 'speedup': 1.215887620404871, 'pairs_s': 45566.682451093475, 'first_compiled_s': 10.701821513008326, 'original_MiB': 383.93212890625, 'compiled_MiB': 383.93212890625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.546585164964199e-11}
+8192-2048-original
+{'pairs': 8192, 'batch': 2048, 'first': 'original', 'tail': 0, 'original_ms': 203.83212808519602, 'compiled_ms': 169.6181430015713, 'speedup': 1.2017118244438496, 'pairs_s': 48296.72023896708, 'first_compiled_s': 0.17165962303988636, 'original_MiB': 527.89306640625, 'compiled_MiB': 527.89306640625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.9099388737231493e-11}
+8192-4096-original
+{'pairs': 8192, 'batch': 4096, 'first': 'original', 'tail': 0, 'original_ms': 201.03922206908464, 'compiled_ms': 169.01738685555756, 'speedup': 1.189458823197243, 'pairs_s': 48468.386314603784, 'first_compiled_s': 0.17129784915596247, 'original_MiB': 821.81494140625, 'compiled_MiB': 821.81494140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.9099388737231493e-11}
+8192-8192-original
+{'pairs': 8192, 'batch': 8192, 'first': 'original', 'tail': 0, 'original_ms': 204.7192060854286, 'compiled_ms': 169.04325713403523, 'speedup': 1.2110462703821765, 'pairs_s': 48460.96874189145, 'first_compiled_s': 0.17110588704235852, 'original_MiB': 1409.65869140625, 'compiled_MiB': 1409.65869140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.9099388737231493e-11}
+8192-16384-original
+{'pairs': 8192, 'batch': 16384, 'first': 'original', 'tail': 0, 'original_ms': 207.21385814249516, 'compiled_ms': 168.84574107825756, 'speedup': 1.2272376953023323, 'pairs_s': 48517.65847148686, 'first_compiled_s': 0.1708446240518242, 'original_MiB': 2585.34619140625, 'compiled_MiB': 2585.34619140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.9099388737231493e-11}
+8192-16384-compiled
+{'pairs': 8192, 'batch': 16384, 'first': 'compiled', 'tail': 0, 'original_ms': 207.72422314621508, 'compiled_ms': 168.74306090176105, 'speedup': 1.2310089791908427, 'pairs_s': 48547.18147354945, 'first_compiled_s': 0.17190317483618855, 'original_MiB': 2585.34619140625, 'compiled_MiB': 2585.34619140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.9099388737231493e-11}
+8192-8192-compiled
+{'pairs': 8192, 'batch': 8192, 'first': 'compiled', 'tail': 0, 'original_ms': 205.81158180721104, 'compiled_ms': 169.49700890108943, 'speedup': 1.2142490486502515, 'pairs_s': 48331.2363628816, 'first_compiled_s': 0.17066306108608842, 'original_MiB': 1409.65869140625, 'compiled_MiB': 1409.65869140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.9099388737231493e-11}
+8192-4096-compiled
+{'pairs': 8192, 'batch': 4096, 'first': 'compiled', 'tail': 0, 'original_ms': 202.93139410205185, 'compiled_ms': 169.61228987202048, 'speedup': 1.1964427474870603, 'pairs_s': 48298.38690451738, 'first_compiled_s': 0.17253026110120118, 'original_MiB': 821.81494140625, 'compiled_MiB': 821.81494140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.9099388737231493e-11}
+8192-2048-compiled
+{'pairs': 8192, 'batch': 2048, 'first': 'compiled', 'tail': 0, 'original_ms': 205.90188587084413, 'compiled_ms': 172.32549586333334, 'speedup': 1.1948428457396651, 'pairs_s': 47537.94532236165, 'first_compiled_s': 0.1741002700291574, 'original_MiB': 527.89306640625, 'compiled_MiB': 527.89306640625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.9099388737231493e-11}
+8192-1024-compiled
+{'pairs': 8192, 'batch': 1024, 'first': 'compiled', 'tail': 0, 'original_ms': 222.13196312077343, 'compiled_ms': 183.42478992417455, 'speedup': 1.211024765041846, 'pairs_s': 44661.356861231616, 'first_compiled_s': 0.18710497207939625, 'original_MiB': 380.93212890625, 'compiled_MiB': 380.93212890625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.546585164964199e-11}
+8192-512-compiled
+{'pairs': 8192, 'batch': 512, 'first': 'compiled', 'tail': 0, 'original_ms': 269.34926584362984, 'compiled_ms': 210.24493710137904, 'speedup': 1.2811212938447645, 'pairs_s': 38964.07738964891, 'first_compiled_s': 0.2125282590277493, 'original_MiB': 307.45166015625, 'compiled_MiB': 307.45166015625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.546585164964199e-11}
+10000-512-original
+{'pairs': 10000, 'batch': 512, 'first': 'original', 'tail': 32, 'original_ms': 330.23701794445515, 'compiled_ms': 258.3960110787302, 'speedup': 1.278026764290242, 'pairs_s': 38700.287818890196, 'first_compiled_s': 0.2603043681010604, 'original_MiB': 340.58837890625, 'compiled_MiB': 340.58837890625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.5646219254694714e-11}
+10000-1024-original
+{'pairs': 10000, 'batch': 1024, 'first': 'original', 'tail': 544, 'original_ms': 271.6878082137555, 'compiled_ms': 224.393242970109, 'speedup': 1.2107664411710763, 'pairs_s': 44564.621766850985, 'first_compiled_s': 0.22638604301027954, 'original_MiB': 417.04931640625, 'compiled_MiB': 417.04931640625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.6391277312506006e-11}
+10000-2048-original
+{'pairs': 10000, 'batch': 2048, 'first': 'original', 'tail': 1568, 'original_ms': 250.12901099398732, 'compiled_ms': 209.14172381162643, 'speedup': 1.1959785280304855, 'pairs_s': 47814.46675368795, 'first_compiled_s': 0.21143709402531385, 'original_MiB': 560.97119140625, 'compiled_MiB': 560.97119140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.905726432917929e-11}
+10000-4096-original
+{'pairs': 10000, 'batch': 4096, 'first': 'original', 'tail': 3616, 'original_ms': 247.25818703882396, 'compiled_ms': 206.30953693762422, 'speedup': 1.198481615096544, 'pairs_s': 48470.85669637952, 'first_compiled_s': 0.20866181794553995, 'original_MiB': 854.81494140625, 'compiled_MiB': 854.81494140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.8312206267979865e-11}
+10000-8192-original
+{'pairs': 10000, 'batch': 8192, 'first': 'original', 'tail': 3616, 'original_ms': 250.3038269933313, 'compiled_ms': 207.26834097877145, 'speedup': 1.2076317386984228, 'pairs_s': 48246.63502770163, 'first_compiled_s': 0.20972674107179046, 'original_MiB': 1442.65869140625, 'compiled_MiB': 1442.65869140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.8312206267979865e-11}
+10000-16384-original
+{'pairs': 10000, 'batch': 16384, 'first': 'original', 'tail': 3616, 'original_ms': 252.34220293350518, 'compiled_ms': 206.33432804606855, 'speedup': 1.2229773170713716, 'pairs_s': 48465.03291380233, 'first_compiled_s': 0.20879804017022252, 'original_MiB': 2618.34619140625, 'compiled_MiB': 2618.34619140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.8312206267979865e-11}
+10000-20000-original
+{'pairs': 10000, 'batch': 20000, 'first': 'original', 'tail': 0, 'original_ms': 253.2550769392401, 'compiled_ms': 205.91318304650486, 'speedup': 1.2299119133234089, 'pairs_s': 48564.15627231371, 'first_compiled_s': 0.20802231109701097, 'original_MiB': 3140.34619140625, 'compiled_MiB': 3140.34619140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 8.046627044690745e-11}
+10000-20000-compiled
+{'pairs': 10000, 'batch': 20000, 'first': 'compiled', 'tail': 0, 'original_ms': 254.071633098647, 'compiled_ms': 206.15724800154567, 'speedup': 1.2324166895007354, 'pairs_s': 48506.66225387828, 'first_compiled_s': 0.20870156190358102, 'original_MiB': 3140.34619140625, 'compiled_MiB': 3140.34619140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 8.046627044690745e-11}
+10000-16384-compiled
+{'pairs': 10000, 'batch': 16384, 'first': 'compiled', 'tail': 3616, 'original_ms': 252.61326599866152, 'compiled_ms': 206.53449790552258, 'speedup': 1.2231044622589746, 'pairs_s': 48418.06139608896, 'first_compiled_s': 0.2079365940298885, 'original_MiB': 2618.34619140625, 'compiled_MiB': 2618.34619140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.8312206267979865e-11}
+10000-8192-compiled
+{'pairs': 10000, 'batch': 8192, 'first': 'compiled', 'tail': 3616, 'original_ms': 250.05982699804008, 'compiled_ms': 207.57924998179078, 'speedup': 1.2046475118297024, 'pairs_s': 48174.37196096054, 'first_compiled_s': 0.20947790215723217, 'original_MiB': 1442.65869140625, 'compiled_MiB': 1442.65869140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.8312206267979865e-11}
+10000-4096-compiled
+{'pairs': 10000, 'batch': 4096, 'first': 'compiled', 'tail': 3616, 'original_ms': 247.07527505233884, 'compiled_ms': 207.11903413757682, 'speedup': 1.1929143841421233, 'pairs_s': 48281.414799170976, 'first_compiled_s': 0.20932620903477073, 'original_MiB': 854.81494140625, 'compiled_MiB': 854.81494140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.8312206267979865e-11}
+10000-2048-compiled
+{'pairs': 10000, 'batch': 2048, 'first': 'compiled', 'tail': 1568, 'original_ms': 249.94467897340655, 'compiled_ms': 208.41590594500303, 'speedup': 1.1992591344701022, 'pairs_s': 47980.98280770762, 'first_compiled_s': 0.2104504171293229, 'original_MiB': 560.97119140625, 'compiled_MiB': 560.97119140625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 2.905726432917929e-11}
+10000-1024-compiled
+{'pairs': 10000, 'batch': 1024, 'first': 'compiled', 'tail': 544, 'original_ms': 270.5068418290466, 'compiled_ms': 222.2451870329678, 'speedup': 1.2171550054261453, 'pairs_s': 44995.350106351696, 'first_compiled_s': 0.22406685398891568, 'original_MiB': 414.04931640625, 'compiled_MiB': 414.04931640625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.6391277312506006e-11}
+10000-512-compiled
+{'pairs': 10000, 'batch': 512, 'first': 'compiled', 'tail': 32, 'original_ms': 326.96481118910015, 'compiled_ms': 258.8691241107881, 'speedup': 1.2630506334512461, 'pairs_s': 38629.5586016674, 'first_compiled_s': 0.26026703603565693, 'original_MiB': 340.58837890625, 'compiled_MiB': 340.58837890625, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.5646219254694714e-11}
+Reuse totals (ms) {'original_ms': 2457.7293668407947, 'compiled_ms': 2059.1838941909373}
+USDT:2026-12-17 11:41:25 2673122:2673122 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 11:41:25 2673122:2673122 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{'batch': 2048, 'method': 'original', 'transfer_ms': 3.301571123301983, 'predict_ms': 250.23138290271163, 'readback_ms': 0.31492416746914387, 'contrast_ms': 1.985599985346198, 'total_ms': 255.84196485579014, 'event_ms': 249.75064086914062, 'gpu_status': 'gpu_region', 'kernels': 3593, 'busy_ms': 250.660130859375, 'gaps_ms': 19.3239208984375}
+USDT:2026-12-17 11:41:30 2673122:2673122 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 11:41:31 2673122:2673122 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{'batch': 2048, 'method': 'compiled', 'transfer_ms': 3.302161116153002, 'predict_ms': 208.6053390521556, 'readback_ms': 0.5136861000210047, 'contrast_ms': 1.9010740797966719, 'total_ms': 214.3247900530696, 'event_ms': 208.3648223876953, 'gpu_status': 'gpu_region', 'kernels': 7, 'busy_ms': 0.0420732421875, 'gaps_ms': 6.8359375e-06}
+USDT:2026-12-17 11:41:36 2673122:2673122 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 11:41:37 2673122:2673122 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{'batch': 20000, 'method': 'original', 'transfer_ms': 3.3020409755408764, 'predict_ms': 255.5526909418404, 'readback_ms': 0.14819111675024033, 'contrast_ms': 2.1658670157194138, 'total_ms': 261.21415197849274, 'event_ms': 255.21499633789062, 'gpu_status': 'gpu_region', 'kernels': 366, 'busy_ms': 255.923416015625, 'gaps_ms': 0.00098046875}
+USDT:2026-12-17 11:41:41 2673122:2673122 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 11:41:41 2673122:2673122 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{'batch': 20000, 'method': 'compiled', 'transfer_ms': 3.295531962066889, 'predict_ms': 207.57180592045188, 'readback_ms': 0.14096195809543133, 'contrast_ms': 2.148777013644576, 'total_ms': 213.153945049271, 'event_ms': 207.31521606445312, 'gpu_status': 'gpu_region', 'kernels': 7, 'busy_ms': 0.0405927734375, 'gaps_ms': 5.859375e-06}
++ echo =====================END=====================
+=====================END=====================
