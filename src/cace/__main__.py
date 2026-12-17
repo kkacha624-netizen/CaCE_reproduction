@@ -75,6 +75,8 @@ def main():
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=1)
     parser.add_argument("--trace", help="export one additional pass to a new Chrome Trace file")
+    parser.add_argument("--pipeline-repeat", type=int, default=0,
+                        help="additional synchronized transfer-through-contrast trials")
     parser.add_argument("--mode", choices=["compare", "benchmark"], default="compare")
     parser.add_argument("--check-pairs", type=int)
     variants = parser.add_mutually_exclusive_group()
@@ -83,6 +85,8 @@ def main():
     parser.add_argument("--fold-before-compile", action="store_true")
     parser.add_argument("--order", choices=["serial-first", "batch-first"])
     a = parser.parse_args()
+    if a.pipeline_repeat < 0:
+        parser.error("pipeline-repeat must be nonnegative")
     if a.warmup < 0:
         parser.error("warmup must be nonnegative")
     if a.mode == "compare":
@@ -151,7 +155,7 @@ def main():
     if version.is_file():
         report["commit"] = version.read_text(encoding="ascii").strip()
     model.eval().to(a.device)
-    host = x if a.trace else None
+    host = x if a.trace or a.pipeline_repeat else None
     x = x.to(a.device)
     candidate_model = model
     forward = _forward
@@ -226,6 +230,10 @@ def main():
     report["effect_error"] = abs(contrast(baseline) - contrast(batched))
     if max(report["max_abs"], report["effect_error"]) > 1e-5:
         raise RuntimeError(f"inference mismatch: {report['max_abs']}, {report['effect_error']}")
+    if a.pipeline_repeat:
+        from .profiling import pipeline
+        report["pipeline_s"] = pipeline(candidate_model, host, a.device, a.batch, classes,
+                                        a.pipeline_repeat, forward=forward)
     if a.trace:
         from .profiling import capture
         capture(candidate_model, host, a.device, a.batch, classes, a.trace, forward=forward)
