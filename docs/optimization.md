@@ -244,3 +244,32 @@ python -m scripts.large
 4. **診断**　10000対でB=2048と選出サイズを比較し、同一なら1サイズとする。profiles.csv は転送から集計まで15回の区間中央値と、GPUイベント5回の経過時間中央値を示す。イベント時間にはカーネル間の待ちも入る。GPU区間が取れれば gpu_region、CPU注釈で範囲を推定した場合は host_window。カーネル欠測時は推論1回だけをGPU専用で再取得し、成功時は isolated。missing / error はカーネル分析保留。空欄は未測定。各診断JSONに試行別データを保存する。
 
 最後に status.json の failed と gpu_traces を確認する。失敗した探索条件は採用しない。途中停止時は保存済みの個別JSONとCSVまでを暫定資料とする。
+
+## 12　B=4096の畳み込み比較（K1、承認待ち）
+
+L1の10000対でB=4096は206.71 ms、B=20000は206.04 ms。前者のピークは約855 MiB、後者は約3140 MiB。そこで4096を固定し、同じ20000枚を4回の4096枚と最後の3616枚に分ける。L1を再実行する場合も4096を診断する。
+
+検証済みdata/とテンプレートの新規出力ディレクトリ、ROCm GPU 1台で以下を実行する。
+
+```bash
+export PYTHONPATH=src OMP_NUM_THREADS=1
+python -m cace.prepare --check
+python -m scripts.layout
+```
+
+|要因|対照|変更|観察点|
+|---|---|---|---|
+|配置|連続NCHW|Channels Last|論理形状を保ち入力とモデルのストライドを変更。変換は計時外。|
+|精度|FP32|BF16 autocast|モデル内部の対象演算を低精度化し、logitsをFP32に戻してsoftmax。|
+|畳み込み探索|MIOPEN_FIND_MODE未設定・benchmark無効|NORMAL・benchmark有効|探索費用と実行時のカーネル構成を比較。|
+|入力メモリ|ページ固定CPU入力をGPUへコピー|HIPで同じ領域をGPUにマップ|転送の削減と直接参照時の演算速度を比較。|
+
+探索設定は条件ごとに新規プロセスの開始前に指定する。NORMALはFind APIの探索方針。適用経路やキャッシュにより同じ実装が選ばれることもあるため、kernels.csv の名前・回数・合計msとトレースで確認する。2つの設定をまとめて変えるため個別の寄与は未分離。[AMD MIOpen環境変数](https://rocm.docs.amd.com/projects/MIOpen/en/docs-7.1.1/reference/env_variables.html)
+
+16条件それぞれ通常版・コンパイル版で初回を計測。通常先行、候補先行の順に各5回準備し15回計測する。初回と各周の最終出力を共通のFP32逐次参照と全件比較し、確率最大差・CaCE差とも1e-5以内なら合格。BF16で超過した行も精度と速度の関係を分析できるように残す。測定順は固定で、初回のコンパイルや探索のキャッシュは共有され得る。
+
+- layout/comparison.csv の32行を確認。default-nchw-fp32-copy の compiled を基準に、他の要因を固定して1つずつ比較する。worst_ms は2周の中央値の遅い方。status.json の best は合格行のうちこの値が最小の候補。last が normal-nhwc-bf16-mapped で failed が空なら全プロセスが完了。
+- profiles.csv は全32方式の区間計測とGPUイベント。gpu_status を確認する。kernels.csv は取得できたGPUカーネルだけを含む。カーネル名別の時間は重複を含み得る。
+- memory.csv は最大16組。pipeline_speedup は入力準備済みの状態から毎回転送する場合の総時間中央値÷マップ済み入力での総時間中央値。inference_speedup は常駐入力同士の推論時間比。1超で共有側が速い。コピー先行固定のため僅差は保留する。pin_s は共通のページ固定、setup_s は初回コピーまたはマップと検証（全件読み戻し含む）の費用。GPUのピークにはCPU固定領域が含まれない。
+- HIPのデバイスアドレスとテンソルの参照先、形状、ストライド、CPU更新後のGPU演算、復元後の全要素を検査する。未対応時は当該条件を欠測とする。モデル・中間特徴量はGPU上で処理する。[HIPのメモリ管理](https://rocm.docs.amd.com/projects/HIP/en/develop/reference/hip_runtime_api/modules/memory_management.html)
+- 通常トレースはCPU predict 開始から sync 終了までに開始した全カーネルを集計。GPU注釈が部分的でもCPU区間を優先する。前回の実測でB=2048は通常3593件・コンパイル2042件、B=20000は366件・211件に補正した。単独再取得時は独立した推論1回の全カーネルを対象にする。

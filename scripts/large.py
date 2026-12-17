@@ -87,11 +87,11 @@ def reuse(folder, model, host, reference, compiled):
                                 for name in ("original_ms", "compiled_ms")}, flush=True)
 
 
-def diagnose(folder, model, host, ref, size, name, forward):
+def diagnose(folder, model, host, ref, size, name, forward, *, validate=check):
     label = f"profile-{size}-{name}"
     x = host.cuda()
     fn = partial(predict, model, x, size, 10, forward=forward)
-    check(ref, fn().cpu())
+    validate(ref, fn().cpu())
     events = []
     for _ in range(5):
         start = torch.cuda.Event(enable_timing=True)
@@ -190,7 +190,7 @@ def run(folder):
         print("Reuse failed", exc, flush=True)
         failed.append("reuse")
     profiles = []
-    for size in sorted({2048, winners.get(10000, 2048)}):
+    for size in sorted({2048, 4096, winners.get(10000, 2048)}):
         for name, forward in [("original", _forward), ("compiled", compiled)]:
             try:
                 result = diagnose(folder, model, host, ref, size, name, forward)

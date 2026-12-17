@@ -10,6 +10,19 @@ from scripts.profile_summary import analyze
 
 
 class Large(unittest.TestCase):
+    def test_partial_gpu_annotation(self):
+        events = [dict(cat="user_annotation", name="predict", ts=10, dur=35),
+                  dict(cat="user_annotation", name="sync", ts=45, dur=5),
+                  dict(cat="gpu_user_annotation", name="predict", ts=40, dur=5)]
+        events.extend(dict(cat="kernel", name="conv", ts=t, dur=1, args={"stream": 1})
+                      for t in (8, 10, 30, 42, 48, 50))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "trace.json"
+            path.write_text(json.dumps(dict(traceEvents=events)))
+            result = analyze(path)
+            self.assertEqual(result["kernels"], 4)
+            self.assertEqual(result["predict_ms"], 0.04)
+
     def test_windows(self):
         x = torch.arange(12).reshape(12, 1)
         self.assertEqual(window(x, 2, 3).flatten().tolist(), [2, 3, 4, 8, 9, 10])

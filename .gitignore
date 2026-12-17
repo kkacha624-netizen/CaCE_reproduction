@@ -3,6 +3,7 @@
 /jobs/compile.sh
 /jobs/sweep.sh
 /jobs/large.sh
+/jobs/layout.sh
 /runs/job.*/
 /compile.??????*/
 /combined.??????*/
