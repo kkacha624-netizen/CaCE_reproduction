@@ -10,7 +10,7 @@ mkdir -p runs
 CACE_RUN_DIR=$(mktemp -d "$PWD/runs/job.XXXXXXXX")
 export CACE_RUN_DIR
 echo "Job output: $CACE_RUN_DIR"
-exec > "$CACE_RUN_DIR/execution.log" 2>&1
+exec > >(tee -a "$CACE_RUN_DIR/execution.log") 2>&1
 
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate CaCE_Experiment
