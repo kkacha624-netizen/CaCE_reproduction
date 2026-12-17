@@ -5,6 +5,7 @@
 /jobs/large.sh
 /jobs/layout.sh
 /jobs/layers.sh
+/jobs/campaign.sh
 /runs/job.*/
 /compile.??????*/
 /combined.??????*/

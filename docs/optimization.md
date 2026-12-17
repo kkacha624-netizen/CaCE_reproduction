@@ -284,3 +284,22 @@ K1のNORMAL・NCHW・BF16・コピー・コンパイル版で、転置時間の�
 2. configs.json の early・middle・late は先頭を除く各段32・32・34層を一括変更。greedy と同じく指定層だけ明示的にキャスト。bf16 はK1の全体autocast。通常版とコンパイル版を各2順序で評価し、comparison.csv の passed と worst_ms を確認。最大9条件×2方式。層探索時はbenchmark無効なので最終条件で必ず再判定する。
 3. FP32は default → find で MIOPEN_FIND_MODE を未設定から NORMAL、find → normal で benchmark を有効化。find → nowino で Winograd だけを無効化し代替カーネルを試す。[MIOpenの設定](https://rocm.docs.amd.com/projects/MIOpen/en/docs-7.1.1/reference/env_variables.html) が適用されたかは kernels.csv と layers.csv で実際の名前・回数を比較する。キャッシュ共有・実行順の影響があるため僅差は保留。
 4. layers.csv は専用トレース内の aten::miopen_convolution の順序と入力・重み形状を照合し、External id（欠落時は一意なランタイム相関ID経由）で集計。chunk 0〜3が4096、4が3616。transpose=True は名前に transpose が含まれるカーネル。層不明の転置は ?。転置対象が重みか活性かは断定しない。coverage.json は各方式495が完全、部分欠測はゼロ時間として扱わない。status.json の failed と併読する。途中終了時は取得済みのトレースを保存する。
+
+## 14. K3　後段探索、融合、Graph、BF16カーネル比較
+
+空の CACE_RUN_DIR を指定して python -m scripts.campaign を一度実行。K2の入力・B=4096・NCHW・コピーを維持。campaign/status.json の last が noigemm-nchw-bf16-copy、failed が空なら全工程終了。参照作成に失敗した場合は停止し、その他の子プロセス失敗は記録して続行。失敗時も途中のJSONとトレースを保管する。
+
+### 先に証明したこと
+
+formal/CaCE.lean の K3 は固定測定値を整数単位で表す。step・best・exhausted は精度を維持し、更新時は厳密に短縮、停止時はその周の候補内に改善なし。searchBound は34単層＋17組＋3周×8候補以下。全組合せの最適性や測定の再現性は保証しない。
+
+tile・uniqueLane・tailMask・nchw は256要素タイルとチャネル参照の算術。residualFusion・allBlocks は同じ点演算を使う場合の合成。traffic・launches は独立したBN、加算、ReLUの活性値読み書きが1要素28→12バイト、49ブロック×5チャンクで起動490回削減というモデル。全2万画像で113,397,760,000バイトの論理的な差。係数・キャッシュ・コンパイラの既存融合を含まない。roofline は計算とメモリの費用が増えず起動費用が正の場合の十分条件。GPU命令、浮動小数点の一致、実機高速化は未証明。
+
+graphChunks・fixedReplay は各出力が安定する仮定の下で連結と反復を保存。graphBreakEven は準備時間が反復数×1回の短縮時間より小さいときに総時間で得をすることを示す。
+
+### 結果の読み方
+
+- search.json と chosen.json で後段の単層・ブロックを確認。通常版を1回準備し3回の中央値と最終出力を評価。初回合格を時間順に並べ、採用済みと重ならない上位8候補を各周で追加評価。改善なしで終了。FP32のままも許す。K2の条件差を避け、CPU変換・NORMAL・benchmark有効に統一。paired.csv の search で同一条件の fp32_eager、fp32_compiled と対応させ、最終合否を優先。探索の小差はノイズも考えられる。
+- paired.csv は各順序で5回準備、15回計測。2周の最終出力を全件I1検査し遅い方の中央値を表示。fusion で通常版とFP32独自Tritonカーネル（各残差枝の第2BN、加算、ReLU）を比較。profile-4096-fusion.json の内訳で実際の起動を確認。コンパイル版との比較には comparison.csv の default を参照。畳み込み自体はライブラリを利用。
+- graph と graphcompiled は通常・コンパイルの各方式で固定GPU入力の全5チャンクを一括記録し、同じ入力で再生。両側とも有限性のホスト同期を測定区間から外すため同じ行群内で比較。新入力への転送を含まない。各 -cost.json に準備費用と回収に必要な反復数（短縮なしはnull）。[PyTorch Graphの制限](https://docs.pytorch.org/docs/stable/notes/cuda.html#cuda-graphs)
+- comparison.csv はFP32既定とBF16の4方針を通常・コンパイルで比較。BF16は default → find でNORMAL化、find → normal でbenchmark有効、find → noigemm でimplicit GEMM無効。[MIOpen設定](https://rocm.docs.amd.com/projects/MIOpen/en/docs-7.1.1/reference/env_variables.html) の効果を kernels.csv と layers.csv で確認する。coverage.json は各方式495が完全。プロファイル欠測と精度不合格は別に扱う。
