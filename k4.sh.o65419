@@ -1,0 +1,444 @@
+Job output: /home/EDU6/de_yuto/CaCE_reproduction/runs/job.hjXubSMH
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ export OMP_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ python -m cace.prepare --check
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ python -m scripts.k4
+Running reference
+Running block45
+V1217 21:05:51.514000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:05:51.514000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:05:51.514000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['45']._modules['path']._modules['0'], 93852720569200), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['45']._modules['path']._modules['0'], 93852720569200), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:06:35.885000 3430444 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+block45 0 fp32
+block45 0 variant
+block45 1 variant
+block45 1 fp32
+USDT:2026-12-17 21:07:49 3430444:3430444 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 21:07:49 3430444:3430444 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 21:07:54 3430444:3430444 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 21:07:54 3430444:3430444 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Running micro
+micro4096 0 library
+micro4096 0 64
+micro4096 0 128
+micro4096 1 128
+micro4096 1 64
+micro4096 1 library
+micro3616 0 library
+micro3616 0 64
+micro3616 0 128
+micro3616 1 128
+micro3616 1 64
+micro3616 1 library
+Running fusion
+V1217 21:08:24.617000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:08:24.617000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:08:24.617000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['3'], 94171386703056), type=<class 'cace.workloads.Block'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Block)
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['3'], 94171386703056), type=<class 'cace.workloads.Block'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Block)
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:08:28.207000 3433951 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+fusion 0 fp32
+fusion 0 variant
+fusion 1 variant
+fusion 1 fp32
+USDT:2026-12-17 21:09:28 3433951:3433951 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 21:09:29 3433951:3433951 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 21:09:33 3433951:3433951 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 21:09:34 3433951:3433951 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Running block44
+V1217 21:10:03.321000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:10:03.321000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:10:03.321000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['44']._modules['path']._modules['0'], 93839993610352), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['44']._modules['path']._modules['0'], 93839993610352), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:10:15.174000 3434387 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+block44 0 fp32
+block44 0 variant
+block44 1 variant
+block44 1 fp32
+Running beam
+Shortlist [[2, 16, 17, 18, 19], [2, 6, 7, 16, 17], [2, 9, 16, 17], [2, 3, 16, 17], [2, 16, 17], [2], [3], [10]]
+Running pick0
+V1217 21:13:57.212000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:13:57.212000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:13:57.212000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94207144219152), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94207144219152), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:14:09.194000 3435800 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+pick0 0 fp32
+pick0 0 variant
+pick0 1 variant
+pick0 1 fp32
+Running pick1
+V1217 21:15:34.648000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:15:34.648000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:15:34.648000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94908425707632), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94908425707632), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:15:44.962000 3435940 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+pick1 0 fp32
+pick1 0 variant
+pick1 1 variant
+pick1 1 fp32
+Running pick2
+V1217 21:17:12.977000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:17:12.977000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:17:12.977000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94366186356976), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94366186356976), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:17:25.063000 3436126 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+pick2 0 fp32
+pick2 0 variant
+pick2 1 variant
+pick2 1 fp32
+Running pick3
+V1217 21:18:48.797000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:18:48.797000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:18:48.797000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94521536835296), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94521536835296), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:18:59.090000 3436502 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+pick3 0 fp32
+pick3 0 variant
+pick3 1 variant
+pick3 1 fp32
+Running pick4
+V1217 21:20:24.197000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:20:24.197000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:20:24.197000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94021195192976), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94021195192976), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:20:34.547000 3437304 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+pick4 0 fp32
+pick4 0 variant
+pick4 1 variant
+pick4 1 fp32
+Running pick5
+V1217 21:22:00.697000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:22:00.697000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:22:00.697000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94158002531600), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['36']._modules['path']._modules['0'], 94158002531600), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:22:12.702000 3437844 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+pick5 0 fp32
+pick5 0 variant
+pick5 1 variant
+pick5 1 fp32
+Running pick6
+V1217 21:23:39.084000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:23:39.084000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:23:39.084000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['36']._modules['path']._modules['3'], 94628618690320), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['36']._modules['path']._modules['3'], 94628618690320), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:23:49.952000 3438146 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+pick6 0 fp32
+pick6 0 variant
+pick6 1 variant
+pick6 1 fp32
+Running pick7
+V1217 21:25:16.637000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:25:16.637000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:25:16.637000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/1] [__recompiles]     - 0/0: tensor 'x' size mismatch at index 0. expected 4096, actual 3616
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles] Recompiling function _forward in /home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py:11
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     triggered by the following guard failure(s):
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/1: ___check_type_id(model._modules['40']._modules['path']._modules['0'], 94299890514576), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - 0/0: ___check_type_id(model._modules['40']._modules['path']._modules['0'], 94299890514576), type=<class 'torch.nn.modules.conv.Conv2d'>  # input = module(input)  # nn/modules/container.py:259 in forward (HINT: type Conv2d)
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     - User stack trace:
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/engine.py", line 12, in _forward
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     logits = model(x)
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/CaCE_reproduction/src/cace/workloads.py", line 49, in forward
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     return F.relu(shortcut + self.path(x))
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -   File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+V1217 21:25:28.568000 3438663 site-packages/torch/_dynamo/guards.py:5621] [0/2] [__recompiles]     -     input = module(input)
+pick7 0 fp32
+pick7 0 variant
+pick7 1 variant
+pick7 1 fp32
++ echo =====================END=====================
+=====================END=====================
