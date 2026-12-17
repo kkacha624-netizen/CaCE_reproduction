@@ -273,3 +273,14 @@ python -m scripts.layout
 - memory.csv は最大16組。pipeline_speedup は入力準備済みの状態から毎回転送する場合の総時間中央値÷マップ済み入力での総時間中央値。inference_speedup は常駐入力同士の推論時間比。1超で共有側が速い。コピー先行固定のため僅差は保留する。pin_s は共通のページ固定、setup_s は初回コピーまたはマップと検証（全件読み戻し含む）の費用。GPUのピークにはCPU固定領域が含まれない。
 - HIPのデバイスアドレスとテンソルの参照先、形状、ストライド、CPU更新後のGPU演算、復元後の全要素を検査する。未対応時は当該条件を欠測とする。モデル・中間特徴量はGPU上で処理する。[HIPのメモリ管理](https://rocm.docs.amd.com/projects/HIP/en/develop/reference/hip_runtime_api/modules/memory_management.html)
 - 通常トレースはCPU predict 開始から sync 終了までに開始した全カーネルを集計。GPU注釈が部分的でもCPU区間を優先する。前回の実測でB=2048は通常3593件・コンパイル2042件、B=20000は366件・211件に補正した。単独再取得時は独立した推論1回の全カーネルを対象にする。
+
+## 13. K2　畳み込み層と転置の分析
+
+K1のNORMAL・NCHW・BF16・コピー・コンパイル版で、転置時間の合計は約76.3 ms。先頭0.69、前段41.90、中段20.24、後段13.46 ms。空間サイズの大きい前段のコストが高い。後段だけBF16にする意義と、前段の転置費用を含めても高速になるかを分けて検証する。累積時間をそのまま短縮可能な時間とはみなさない。
+
+空の出力先を CACE_RUN_DIR に指定して python -m scripts.layers を1回実行。K1のNCHW・コピー条件に固定し、同じFP32逐次参照を用いる。結果は layers/ 以下。
+
+1. screen.csv で99個のConv2dを1つずつBF16にし、FP32に戻してBNと残差を計算。各候補を全2万件で検査。単層合格を確率最大差とCaCE差の大きい方の昇順で追加し、累積でも両方1e-5以下のときだけ維持する。誤差の相殺を網羅する探索ではない。chosen.json が空なら greedy を省略。
+2. configs.json の early・middle・late は先頭を除く各段32・32・34層を一括変更。greedy と同じく指定層だけ明示的にキャスト。bf16 はK1の全体autocast。通常版とコンパイル版を各2順序で評価し、comparison.csv の passed と worst_ms を確認。最大9条件×2方式。層探索時はbenchmark無効なので最終条件で必ず再判定する。
+3. FP32は default → find で MIOPEN_FIND_MODE を未設定から NORMAL、find → normal で benchmark を有効化。find → nowino で Winograd だけを無効化し代替カーネルを試す。[MIOpenの設定](https://rocm.docs.amd.com/projects/MIOpen/en/docs-7.1.1/reference/env_variables.html) が適用されたかは kernels.csv と layers.csv で実際の名前・回数を比較する。キャッシュ共有・実行順の影響があるため僅差は保留。
+4. layers.csv は専用トレース内の aten::miopen_convolution の順序と入力・重み形状を照合し、External id（欠落時は一意なランタイム相関ID経由）で集計。chunk 0〜3が4096、4が3616。transpose=True は名前に transpose が含まれるカーネル。層不明の転置は ?。転置対象が重みか活性かは断定しない。coverage.json は各方式495が完全、部分欠測はゼロ時間として扱わない。status.json の failed と併読する。途中終了時は取得済みのトレースを保存する。

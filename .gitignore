@@ -4,6 +4,7 @@
 /jobs/sweep.sh
 /jobs/large.sh
 /jobs/layout.sh
+/jobs/layers.sh
 /runs/job.*/
 /compile.??????*/
 /combined.??????*/

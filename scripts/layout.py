@@ -57,7 +57,7 @@ def inputs():
     return model, host, identity
 
 
-def worker(folder, reference, label):
+def worker(folder, reference, label, *, transform=None):
     model, host, identity = inputs()
     if label == "reference":
         ref = serial(model.cuda(), host.cuda(), 10).cpu()
@@ -70,6 +70,8 @@ def worker(folder, reference, label):
     if source["identity"] != identity:
         raise ValueError("reference and worker identity mismatch")
     ref = torch.tensor(source["probabilities"], dtype=torch.float32)
+    if transform is not None:
+        model = transform(model)
     mode, layout, precision, memory = label.split("-")
     torch.backends.cudnn.benchmark = mode == "normal"
     if precision == "bf16" and not torch.cuda.is_bf16_supported():
@@ -136,9 +138,9 @@ def memory_pairs(rows, profiles):
     return pairs
 
 
-def summarize(folder):
+def summarize(folder, labels=None):
     rows, profiles = [], []
-    for label in cases():
+    for label in cases() if labels is None else labels:
         path = folder / (label + ".json")
         if not path.exists():
             continue

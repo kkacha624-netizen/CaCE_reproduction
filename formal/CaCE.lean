@@ -63,5 +63,10 @@ example : 20000 = 4 * 4096 + 3616 := by decide
 
 theorem mappedOffset (base i : Nat) : base + 4 * i - base = 4 * i := by omega
 
+theorem layerIndex (chunk layer : Nat) (h : layer < 99) :
+    (chunk * 99 + layer) % 99 = layer := by omega
+
+example : (1 + (16 + 16 + 17) * 2) * 5 = 495 := by decide
+
 end CaCE
 
