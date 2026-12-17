@@ -1,0 +1,8 @@
++ trap 'echo "ERROR: line=$LINENO, exit_code=$?, command=$BASH_COMMAND" >&2' ERR
++ cd /home/EDU6/de_yuto/CaCE_reproduction
++ mkdir -p runs
+++ mktemp -d /home/EDU6/de_yuto/CaCE_reproduction/runs/job.XXXXXXXX
++ CACE_RUN_DIR=/home/EDU6/de_yuto/CaCE_reproduction/runs/job.XL5iiYZe
++ export CACE_RUN_DIR
++ echo 'Job output: /home/EDU6/de_yuto/CaCE_reproduction/runs/job.XL5iiYZe'
++ exec
