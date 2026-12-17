@@ -50,5 +50,10 @@ theorem kernelSpan (start stop covered : Int) :
 
 example : (101 : Int) * 100 ≤ 100 * 101 ∧ 102 * 100 > 100 * 101 := by decide
 
+theorem greenOffset (n m i : Nat) (h : m ≤ n) :
+    n + i - (n - m) = m + i := by omega
+
+example : 20000 % 8192 = 3616 := by decide
+
 end CaCE
 

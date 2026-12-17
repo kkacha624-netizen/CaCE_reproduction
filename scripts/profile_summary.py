@@ -17,29 +17,47 @@ def coverage(intervals):
     return end - start - gaps, gaps, longest
 
 
-def analyze(path):
+def analyze(path, *, isolated=False):
     events = json.loads(Path(path).read_text(encoding="utf-8"))["traceEvents"]
-    region, = [e for e in events if e.get("cat") == "gpu_user_annotation"
+    cpu = {e["name"]: e for e in events if e.get("cat") == "user_annotation"}
+    regions = [e for e in events if e.get("cat") == "gpu_user_annotation"
                and e["name"] == "predict"]
+    region = regions[0] if len(regions) == 1 else cpu.get("predict")
+    if isolated:
+        # Only for a dedicated capture enclosing exactly one synchronized predict.
+        recorded = [e for e in events if e.get("cat") == "kernel"]
+        if not recorded:
+            return dict(gpu_status="missing", kernels=None)
+        first = min(e["ts"] for e in recorded)
+        last = max(e["ts"] + e["dur"] for e in recorded)
+        region = dict(ts=first, dur=last-first)
+    if not region:
+        raise ValueError("Missing predict annotation")
     start = region["ts"]
-    stop = start + region["dur"]
+    end = region if len(regions) == 1 else cpu.get("sync", region)
+    stop = end["ts"] + end["dur"]
     kernels = sorted((e for e in events if e.get("cat") == "kernel"
                       and start <= e["ts"] < stop), key=lambda e: e["ts"])
-    if not kernels:
-        raise ValueError("No GPU kernels in predict")
-    if any(e["ts"] + e["dur"] > stop + 0.01 for e in kernels):
-        raise ValueError("Kernel crosses predict boundary")
     conv = [e for e in events if e.get("cat") == "cpu_op" and e["name"] == "aten::conv2d"]
     sizes = sorted({e["args"]["Input Dims"][0][0] for e in conv
                     if e.get("args", {}).get("Input Dims") and e["args"]["Input Dims"][0]})
-    busy, gaps, longest = coverage((e["ts"], e["ts"] + e["dur"]) for e in kernels)
-    result = dict(conv_sizes=sizes, conv_calls=len(conv), predict_ms=region["dur"]/1000,
-                  busy_ms=busy/1000, gaps_ms=gaps/1000, longest_gap_ms=longest/1000,
-                  streams=len({e["args"]["stream"] for e in kernels}))
+    result = dict(conv_sizes=sizes, conv_calls=len(conv), predict_ms=None,
+                  busy_ms=None, gaps_ms=None, longest_gap_ms=None, streams=None,
+                  kernels=None, gpu_status="missing")
     for event in events:
         if event.get("cat") == "user_annotation" and event["name"] in (
                 "transfer", "predict", "sync", "readback", "contrast"):
             result["cpu_" + event["name"] + "_ms"] = event["dur"] / 1000
+    if not kernels or any(e["ts"] + e["dur"] > stop + 0.01 for e in kernels):
+        return result
+    busy, gaps, longest = coverage((e["ts"], e["ts"] + e["dur"]) for e in kernels)
+    result.update(busy_ms=busy/1000, gaps_ms=gaps/1000, longest_gap_ms=longest/1000,
+                  streams=len({e["args"]["stream"] for e in kernels}),
+                  gpu_status="gpu_region" if len(regions) == 1 else "host_window")
+    if isolated:
+        result["gpu_status"] = "isolated"
+    elif len(regions) == 1:
+        result["predict_ms"] = region["dur"]/1000
     for label, group in [
         ("kernels", kernels),
         ("AsmConv", [e for e in kernels if "AsmConv" in e["name"]]),
