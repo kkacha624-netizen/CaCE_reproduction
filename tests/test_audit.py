@@ -7,6 +7,7 @@ import unittest
 from scripts.campaign import explore
 from scripts.layers import names
 from scripts.profile_summary import analyze
+from scripts.recover_history import recover
 from cace.workloads import build
 
 
@@ -54,7 +55,12 @@ class Audit(unittest.TestCase):
 
             chosen = explore(names(build("resnet100", 28, 10)), evaluate)
             (root / "chosen.json").write_text(json.dumps(chosen))
-            (root / "search.json").write_text(json.dumps(rows))
+            benchmark = root / "search.json"
+            benchmark.write_text("[]")
+            self.assertEqual(json.loads(recover(root).read_text()), rows)
+            with self.assertRaises(FileExistsError):
+                recover(root)
+            self.assertEqual(benchmark.read_text(), "[]")
             self.assertIn("FULL HISTORY trials=52", audit("history", root))
             (evidence / "0.evidence.json").write_text(json.dumps(dict(trial=rows[0], output=rejected)))
             audit("history", root, reject=True)

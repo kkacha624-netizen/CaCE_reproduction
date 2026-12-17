@@ -98,7 +98,7 @@ def search(folder, model, x, ref):
         row["mean_abs"] = (ref.double() - out.double()).abs().mean().item()
         write(evidence / f"{len(trials)}.evidence.json", dict(trial=row, output=bits(out)))
         trials.append(row)
-        save(folder / "search.json", trials)
+        save(folder / "search-history.json", trials)
         return row
 
     best = explore(names(model), evaluate)

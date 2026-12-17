@@ -11,7 +11,16 @@ lake env lean --run formal/Audit.lean decisions DIR
 
 DIR は K3 の campaign ディレクトリ。通常は history を使う。decisions は出力未保存の旧K3やデバッグ用で、精度の申告値から合否を再計算する。K2は探索規則が異なるため対象外。
 
-[Replay.lean](../formal/Replay.lean) は search.json と chosen.json を読み、基準、後段34層、17ブロック、追加3周以内を再現する。3計測の中央値と記録msを照合してから記録ms順で比較する。初回合格候補は同時間なら元の順序を保ち、既採用層と交わらない上位8件までを追加する。時間が同じ場合は現状維持。各周の候補列・早期停止・履歴長・最終採用行を検査する。roundBest は各周の評価済み合格候補について最小時間を保証する。未評価の組合せや未知の入力への最適性は含まない。
+[Replay.lean](../formal/Replay.lean) は search-history.json と chosen.json を読み、基準、後段34層、17ブロック、追加3周以内を再現する。3計測の中央値と記録msを照合してから記録ms順で比較する。初回合格候補は同時間なら元の順序を保ち、既採用層と交わらない上位8件までを追加する。時間が同じ場合は現状維持。各周の候補列・早期停止・履歴長・最終採用行を検査する。roundBest は各周の評価済み合格候補について最小時間を保証する。未評価の組合せや未知の入力への最適性は含まない。
+
+最終ベンチマークは search.json に保存する。旧版で search.json に method と first を含む測定行があり、search-history.json がない場合は、次の手順で連番の trials/*.evidence.json 内に残る trial から履歴を復元する。既存ファイルは上書きしない。連番の欠落や参照の不足があれば回収元を再確認する。復元だけでは合格を意味しない。
+
+```sh
+python -m scripts.recover_history DIR
+lake env lean --run formal/Audit.lean history DIR
+```
+
+旧版の search.json が phase と keys を持つ本来の履歴なら、Leanはそのまま読み込める。
 
 history はさらに trials/serial.evidence.json と連番の各出力を照合する。1試行につき3回中最後の2万行×10クラスを保存。最大差、平均絶対差、CaCEとその誤差、I1の合否を再計算する。検索基準はFP32。全BF16候補が不合格でも履歴自体は合格し得る。最終ベンチマークは別途 Verify.lean で検査する。試行間のファイル書き込みは計測外だが温度等への影響はあり得る。
 

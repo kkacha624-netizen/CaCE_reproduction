@@ -89,8 +89,13 @@ def checkIO {α : Type} (context : String) (v : Check α) : IO α :=
   | .ok a => pure a
   | .error msg => throw (IO.userError s!"REJECT {context}: {msg}")
 
+def historyName := "search-history.json"
+example : historyName ≠ "search.json" := by decide
+
 def verifyHistory (dir : System.FilePath) (full : Bool) : IO Unit := do
-  let rows ← checkIO "history" (← read (dir / "search.json")).getArr?
+  let path := dir / historyName
+  let source ← if ← path.pathExists then pure path else pure (dir / "search.json")
+  let rows ← checkIO "history" (← read source).getArr?
   let chosen ← read (dir / "chosen.json")
   checkIO "history" (replay rows chosen)
   if full then

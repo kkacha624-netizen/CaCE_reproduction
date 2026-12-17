@@ -12,6 +12,20 @@ from scripts.residual import replace_blocks, reference
 
 
 class Campaign(unittest.TestCase):
+    def test_history_survives_benchmark(self):
+        from scripts.campaign import benchmark, search
+        ref = torch.tensor([[.5, .5], [.5, .5]])
+        stats = dict(median_s=.1, seconds=[.1]*3, cace=0.)
+        with TemporaryDirectory() as temp, patch("scripts.campaign.selected"), \
+                patch("scripts.campaign.measure", return_value=(ref, stats)):
+            root = Path(temp)
+            search(root, build("resnet100", 28, 10), None, ref)
+            benchmark(root, "search", ref, {"eager": None, "compiled": None})
+            self.assertEqual(len(json.loads((root / "search.json").read_text())), 4)
+            history = json.loads((root / "search-history.json").read_text())
+            self.assertEqual(len(history), 60)
+            self.assertEqual(history[0], json.loads((root / "chosen.json").read_text()))
+
     def test_queue(self):
         seen = {}
 

@@ -299,7 +299,7 @@ graphChunks・fixedReplay は各出力が安定する仮定の下で連結と反
 
 ### 結果の読み方
 
-- search.json と chosen.json で後段の単層・ブロックを確認。通常版を1回準備し3回の中央値と最終出力を評価。初回合格を時間順に並べ、採用済みと重ならない上位8候補を各周で追加評価。改善なしで終了。FP32のままも許す。K2の条件差を避け、CPU変換・NORMAL・benchmark有効に統一。paired.csv の search で同一条件の fp32_eager、fp32_compiled と対応させ、最終合否を優先。探索の小差はノイズも考えられる。
+- search-history.json と chosen.json で後段の単層・ブロックを確認。通常版を1回準備し3回の中央値と最終出力を評価。初回合格を時間順に並べ、採用済みと重ならない上位8候補を各周で追加評価。改善なしで終了。FP32のままも許す。K2の条件差を避け、CPU変換・NORMAL・benchmark有効に統一。paired.csv の search で同一条件の fp32_eager、fp32_compiled と対応させ、最終合否を優先。探索の小差はノイズも考えられる。
 - paired.csv は各順序で5回準備、15回計測。2周の最終出力を全件I1検査し遅い方の中央値を表示。fusion で通常版とFP32独自Tritonカーネル（各残差枝の第2BN、加算、ReLU）を比較。profile-4096-fusion.json の内訳で実際の起動を確認。コンパイル版との比較には comparison.csv の default を参照。畳み込み自体はライブラリを利用。
 - graph と graphcompiled は通常・コンパイルの各方式で固定GPU入力の全5チャンクを一括記録し、同じ入力で再生。両側とも有限性のホスト同期を測定区間から外すため同じ行群内で比較。新入力への転送を含まない。各 -cost.json に準備費用と回収に必要な反復数（短縮なしはnull）。[PyTorch Graphの制限](https://docs.pytorch.org/docs/stable/notes/cuda.html#cuda-graphs)
 - comparison.csv はFP32既定とBF16の4方針を通常・コンパイルで比較。BF16は default → find でNORMAL化、find → normal でbenchmark有効、find → noigemm でimplicit GEMM無効。[MIOpen設定](https://rocm.docs.amd.com/projects/MIOpen/en/docs-7.1.1/reference/env_variables.html) の効果を kernels.csv と layers.csv で確認する。coverage.json は各方式495が完全。プロファイル欠測と精度不合格は別に扱う。
