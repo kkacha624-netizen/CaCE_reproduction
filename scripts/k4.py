@@ -99,7 +99,7 @@ def locate(model, ids):
     return [keys[65+i] for i in ids]
 
 
-def search(root, model, x, ref):
+def search(root, model, x, ref, planner=beam):
     folder = root / "trials"
     folder.mkdir()
     write(folder / "serial.evidence.json", bits(ref))
@@ -122,7 +122,7 @@ def search(root, model, x, ref):
         save(root / "progress.json", rows)
         return row
 
-    result = beam(evaluate)
+    result = planner(evaluate)
     save(root / "beam.json", result)
     print("Shortlist", result["selected"])
 

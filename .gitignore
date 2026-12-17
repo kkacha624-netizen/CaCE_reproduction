@@ -24,3 +24,4 @@ data/
 .deps-cu130/
 *.zip
 jobs/execution.log
+jobs/k5.sh
