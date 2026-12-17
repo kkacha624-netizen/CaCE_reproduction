@@ -25,3 +25,4 @@ data/
 *.zip
 jobs/execution.log
 jobs/k5.sh
+jobs/k6.sh
