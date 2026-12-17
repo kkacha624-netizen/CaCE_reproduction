@@ -22,7 +22,10 @@ def analyze(path, *, isolated=False):
     cpu = {e["name"]: e for e in events if e.get("cat") == "user_annotation"}
     regions = [e for e in events if e.get("cat") == "gpu_user_annotation"
                and e["name"] == "predict"]
-    region = regions[0] if len(regions) == 1 else cpu.get("predict")
+    region = cpu.get("predict")
+    use_host = region is not None and not isolated
+    if not region and len(regions) == 1:
+        region = regions[0]
     if isolated:
         # Only for a dedicated capture enclosing exactly one synchronized predict.
         recorded = [e for e in events if e.get("cat") == "kernel"]
@@ -34,7 +37,7 @@ def analyze(path, *, isolated=False):
     if not region:
         raise ValueError("Missing predict annotation")
     start = region["ts"]
-    end = region if len(regions) == 1 else cpu.get("sync", region)
+    end = cpu.get("sync", region) if use_host else region
     stop = end["ts"] + end["dur"]
     kernels = sorted((e for e in events if e.get("cat") == "kernel"
                       and start <= e["ts"] < stop), key=lambda e: e["ts"])
@@ -48,16 +51,22 @@ def analyze(path, *, isolated=False):
         if event.get("cat") == "user_annotation" and event["name"] in (
                 "transfer", "predict", "sync", "readback", "contrast"):
             result["cpu_" + event["name"] + "_ms"] = event["dur"] / 1000
-    if not kernels or any(e["ts"] + e["dur"] > stop + 0.01 for e in kernels):
+    if not isolated:
+        result["predict_ms"] = (stop - start) / 1000
+    if not kernels:
         return result
     busy, gaps, longest = coverage((e["ts"], e["ts"] + e["dur"]) for e in kernels)
     result.update(busy_ms=busy/1000, gaps_ms=gaps/1000, longest_gap_ms=longest/1000,
                   streams=len({e["args"]["stream"] for e in kernels}),
-                  gpu_status="gpu_region" if len(regions) == 1 else "host_window")
+                  gpu_status="host_window" if use_host else "gpu_region")
     if isolated:
         result["gpu_status"] = "isolated"
-    elif len(regions) == 1:
-        result["predict_ms"] = region["dur"]/1000
+    by_name = {}
+    for event in kernels:
+        stats = by_name.setdefault(event["name"], dict(calls=0, ms=0.0))
+        stats["calls"] += 1
+        stats["ms"] += event["dur"] / 1000
+    result["kernel_breakdown"] = dict(sorted(by_name.items(), key=lambda item: -item[1]["ms"]))
     for label, group in [
         ("kernels", kernels),
         ("AsmConv", [e for e in kernels if "AsmConv" in e["name"]]),

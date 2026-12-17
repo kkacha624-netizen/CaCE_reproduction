@@ -55,5 +55,13 @@ theorem greenOffset (n m i : Nat) (h : m ≤ n) :
 
 example : 20000 % 8192 = 3616 := by decide
 
+theorem beforeGpuAnnotation (start kernel gpuStart stop : Int)
+    (h : start ≤ kernel) (k : kernel < gpuStart) (g : gpuStart ≤ stop) :
+    start ≤ kernel ∧ kernel < stop := by omega
+
+example : 20000 = 4 * 4096 + 3616 := by decide
+
+theorem mappedOffset (base i : Nat) : base + 4 * i - base = 4 * i := by omega
+
 end CaCE
 
