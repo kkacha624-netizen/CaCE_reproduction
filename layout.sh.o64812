@@ -1,0 +1,196 @@
+Job output: /home/EDU6/de_yuto/CaCE_reproduction/runs/job.G1X53biR
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ export OMP_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ python -m cace.prepare --check
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ python -m scripts.layout
+Running reference
+Best so far None
+Running default-nchw-fp32-copy
+USDT:2026-12-17 12:48:18 3092815:3092815 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:48:18 3092815:3092815 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:48:23 3092815:3092815 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:48:23 3092815:3092815 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running default-nchw-fp32-mapped
+USDT:2026-12-17 12:49:09 3095670:3095670 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:49:09 3095670:3095670 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:49:14 3095670:3095670 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:49:14 3095670:3095670 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running default-nchw-bf16-copy
+USDT:2026-12-17 12:50:35 3096814:3096814 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:50:36 3096814:3096814 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:50:40 3096814:3096814 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:50:41 3096814:3096814 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running default-nchw-bf16-mapped
+USDT:2026-12-17 12:51:22 3100017:3100017 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:51:22 3100017:3100017 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:51:27 3100017:3100017 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:51:27 3100017:3100017 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running default-nhwc-fp32-copy
+USDT:2026-12-17 12:52:30 3101737:3101737 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:52:30 3101737:3101737 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:52:35 3101737:3101737 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:52:35 3101737:3101737 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running default-nhwc-fp32-mapped
+USDT:2026-12-17 12:53:21 3102322:3102322 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:53:22 3102322:3102322 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:53:27 3102322:3102322 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:53:27 3102322:3102322 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running default-nhwc-bf16-copy
+USDT:2026-12-17 12:54:31 3131511:3131511 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:54:31 3131511:3131511 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:54:36 3131511:3131511 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:54:36 3131511:3131511 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running default-nhwc-bf16-mapped
+USDT:2026-12-17 12:55:19 3142401:3142401 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:55:19 3142401:3142401 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:55:24 3142401:3142401 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:55:24 3142401:3142401 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running normal-nchw-fp32-copy
+USDT:2026-12-17 12:57:16 3144262:3144262 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:57:16 3144262:3144262 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:57:21 3144262:3144262 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:57:21 3144262:3144262 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running normal-nchw-fp32-mapped
+USDT:2026-12-17 12:58:25 3152280:3152280 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:58:25 3152280:3152280 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:58:30 3152280:3152280 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:58:30 3152280:3152280 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running normal-nchw-bf16-copy
+USDT:2026-12-17 12:59:52 3154464:3154464 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:59:52 3154464:3154464 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 12:59:56 3154464:3154464 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 12:59:56 3154464:3154464 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running normal-nchw-bf16-mapped
+USDT:2026-12-17 13:00:51 3156969:3156969 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:00:52 3156969:3156969 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 13:00:56 3156969:3156969 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:00:56 3156969:3156969 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running normal-nhwc-fp32-copy
+USDT:2026-12-17 13:01:59 3157153:3157153 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:01:59 3157153:3157153 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 13:02:04 3157153:3157153 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:02:04 3157153:3157153 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running normal-nhwc-fp32-mapped
+USDT:2026-12-17 13:03:08 3158746:3158746 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:03:08 3158746:3158746 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 13:03:13 3158746:3158746 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:03:14 3158746:3158746 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running normal-nhwc-bf16-copy
+USDT:2026-12-17 13:04:09 3158866:3158866 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:04:10 3158866:3158866 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 13:04:14 3158866:3158866 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:04:14 3158866:3158866 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
+Running normal-nhwc-bf16-mapped
+USDT:2026-12-17 13:05:09 3158979:3158979 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:05:10 3158979:3158979 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 13:05:14 3158979:3158979 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 13:05:14 3158979:3158979 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Best so far {'case': 'default-nchw-fp32-copy', 'method': 'compiled', 'passed': True, 'pin_s': 0.2276270129950717, 'setup_s': 0.013541058986447752, 'alias_verified': False, 'max_abs': 2.9802322387695312e-08, 'effect_error': 1.1920928955473859e-11, 'cace': -2.6836368441581727e-05, 'first_s': 26.657262875000015, 'original_first_ms': 212.39379898179322, 'compiled_first_ms': 212.6340240938589, 'worst_ms': 212.6340240938589, 'peak_MiB': 854.81494140625}
++ echo =====================END=====================
+=====================END=====================
