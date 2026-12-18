@@ -1,0 +1,208 @@
+Job output: /home/EDU6/de_yuto/CaCE_reproduction/runs/job.9Z83cM2Y
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ export OMP_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ export CACE_BUDGET_S=3300
++ CACE_BUDGET_S=3300
++ python -m cace.prepare --check
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ python -m scripts.k6
+Running reference
+Running A
+A flat
+Running B
+B wide
+Running L
+L wide
+Running C
+C flat
+Running F0
+F0 0 fp32
+F0 0 variant
+F0 1 variant
+F0 1 fp32
+Running F1
+F1 0 fp32
+F1 0 variant
+F1 1 variant
+F1 1 fp32
+Running F3
+F3 0 fp32
+F3 0 variant
+F3 1 variant
+F3 1 fp32
+Running F2
+F2 0 fp32
+F2 0 variant
+F2 1 variant
+F2 1 fp32
+Running D1000
+D1000-fp32 0 09afb9137c583a3d67e369b4f69146568d60987ae0f56682511f29366517fc49 kernels 143
+D1000-pick0 0 9abf8e36674a35dd41b95991c909f8cdffc7732df8cd6d19ffff259bb6abc1d1 kernels 144
+D1000-pick6 0 a24bf45b182598828abc2325a1ec13f4f9cf2a9802e3ee0ed021ac92b898ed69 kernels 168
+Running D1001
+D1001-fp32 0 a46a22baaf4c1c6d464f4c4f77744ffcc048e1adb6e766adf0d2b6265663ed5e kernels 166
+D1001-pick0 95 64c2ad9bd18e4c7f0717af35f30a34ac581cec64e4dec9c1d85d88cba47380db kernels 138
+D1001-pick6 0 26b3e62d57f42f1f9594cba44006b3b15c0acfa83faea92b397486e11b4db38f kernels 142
+Running F6
+F6 0 fp32
+F6 0 variant
+F6 1 variant
+F6 1 fp32
+Running F4
+F4 0 fp32
+F4 0 variant
+F4 1 variant
+F4 1 fp32
+Running F5
+F5 0 fp32
+F5 0 variant
+F5 1 variant
+F5 1 fp32
+Running D0000
+D0000-fp32 0 a46a22baaf4c1c6d464f4c4f77744ffcc048e1adb6e766adf0d2b6265663ed5e kernels 167
+D0000-pick0 95 64c2ad9bd18e4c7f0717af35f30a34ac581cec64e4dec9c1d85d88cba47380db kernels 126
+D0000-pick6 0 26b3e62d57f42f1f9594cba44006b3b15c0acfa83faea92b397486e11b4db38f kernels 131
+Running D0100
+D0100-fp32 0 a46a22baaf4c1c6d464f4c4f77744ffcc048e1adb6e766adf0d2b6265663ed5e kernels 177
+D0100-pick0 95 64c2ad9bd18e4c7f0717af35f30a34ac581cec64e4dec9c1d85d88cba47380db kernels 138
+D0100-pick6 0 26b3e62d57f42f1f9594cba44006b3b15c0acfa83faea92b397486e11b4db38f kernels 125
+Running D1100
+D1100-fp32 0 c1d6c27069f1ace80eb8769bdeaca14610885c2cb4ec00a017a10567f1925706 kernels 145
+D1100-pick0 95 64c2ad9bd18e4c7f0717af35f30a34ac581cec64e4dec9c1d85d88cba47380db kernels 165
+D1100-pick6 0 26b3e62d57f42f1f9594cba44006b3b15c0acfa83faea92b397486e11b4db38f kernels 130
+Running D0010
+D0010-fp32 0 c1d6c27069f1ace80eb8769bdeaca14610885c2cb4ec00a017a10567f1925706 kernels 130
+D0010-pick0 95 64c2ad9bd18e4c7f0717af35f30a34ac581cec64e4dec9c1d85d88cba47380db kernels 115
+D0010-pick6 0 26b3e62d57f42f1f9594cba44006b3b15c0acfa83faea92b397486e11b4db38f kernels 110
+Running D1010
+D1010-fp32 0 c1d6c27069f1ace80eb8769bdeaca14610885c2cb4ec00a017a10567f1925706 kernels 139
+D1010-pick0 0 e135d7d3a488e22ad7042f992853322d2f00975bc17f113e19c8cfdbec088f9e kernels 107
+D1010-pick6 0 31a6fdff4a966acc89b8348407f5228b84cb3f6442d25b5d904ca7182ea1e55a kernels 107
+Running D0110
+D0110-fp32 0 c1d6c27069f1ace80eb8769bdeaca14610885c2cb4ec00a017a10567f1925706 kernels 137
+D0110-pick0 0 e135d7d3a488e22ad7042f992853322d2f00975bc17f113e19c8cfdbec088f9e kernels 75
+D0110-pick6 0 9636c04b0628071722f577c419c666b55f74ffe0bca9a524849de5f42373f106 kernels 111
+Running D1110
+D1110-fp32 0 c1d6c27069f1ace80eb8769bdeaca14610885c2cb4ec00a017a10567f1925706 kernels 137
+D1110-pick0 188 3e76bb602ccc5d01987e1303d90ba3e155093880f3109a65bd88546145cca8d4 kernels 98
+D1110-pick6 0 6e3a4a4b5014fd12c4f0f1f88c938828e04c2739cea50c6d6a6418bac4ca224e kernels 118
+Running D0001
+D0001-fp32 0 a46a22baaf4c1c6d464f4c4f77744ffcc048e1adb6e766adf0d2b6265663ed5e kernels 164
+D0001-pick0 187 cd25de053a63c13ace76562037159211008c7164b0f7ca5ef03f57dfb8a134b5 kernels 136
+D0001-pick6 0 6e3a4a4b5014fd12c4f0f1f88c938828e04c2739cea50c6d6a6418bac4ca224e kernels 122
+Running D0101
+D0101-fp32 0 ecaaf5bc43146bed2646d106313b621dd40d984db33b64ef4e0dd1697c3788f8 kernels 138
+D0101-pick0 187 cd25de053a63c13ace76562037159211008c7164b0f7ca5ef03f57dfb8a134b5 kernels 151
+D0101-pick6 0 6e3a4a4b5014fd12c4f0f1f88c938828e04c2739cea50c6d6a6418bac4ca224e kernels 114
+Running D1101
+D1101-fp32 0 894c2ef7538f18c17bfe99005d1e83d5fc7c666c25bfc880519c26ccfeb016bf kernels 173
+D1101-pick0 95 c3726c9a354225ddffe3301c7e12066da5bd1a4e5f55fae61477b687ecf3446d kernels 143
+D1101-pick6 0 3f37a46ecfad3248ea3718d2e64548322eab956408b8547fe49c3924e5a2b351 kernels 118
+Running D0011
+D0011-fp32 0 894c2ef7538f18c17bfe99005d1e83d5fc7c666c25bfc880519c26ccfeb016bf kernels 139
+D0011-pick0 95 16dd86cfe10f0e1fda91e848e86e838e25ae3d50ee32e784b09e49384f11996d kernels 105
+D0011-pick6 0 3f37a46ecfad3248ea3718d2e64548322eab956408b8547fe49c3924e5a2b351 kernels 122
+Running D1011
+D1011-fp32 0 c1d6c27069f1ace80eb8769bdeaca14610885c2cb4ec00a017a10567f1925706 kernels 136
+D1011-pick0 0 e135d7d3a488e22ad7042f992853322d2f00975bc17f113e19c8cfdbec088f9e kernels 108
+D1011-pick6 0 31a6fdff4a966acc89b8348407f5228b84cb3f6442d25b5d904ca7182ea1e55a kernels 112
+Running D0111
+D0111-fp32 0 c1d6c27069f1ace80eb8769bdeaca14610885c2cb4ec00a017a10567f1925706 kernels 146
+D0111-pick0 0 e135d7d3a488e22ad7042f992853322d2f00975bc17f113e19c8cfdbec088f9e kernels 118
+D0111-pick6 0 31a6fdff4a966acc89b8348407f5228b84cb3f6442d25b5d904ca7182ea1e55a kernels 136
+Running D1111
+D1111-fp32 0 c1d6c27069f1ace80eb8769bdeaca14610885c2cb4ec00a017a10567f1925706 kernels 75
+D1111-pick0 187 cd25de053a63c13ace76562037159211008c7164b0f7ca5ef03f57dfb8a134b5 kernels 117
+D1111-pick6 0 6e3a4a4b5014fd12c4f0f1f88c938828e04c2739cea50c6d6a6418bac4ca224e kernels 125
++ echo =====================END=====================
+=====================END=====================
