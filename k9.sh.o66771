@@ -1,0 +1,220 @@
+Job output: /home/EDU6/de_yuto/CaCE_reproduction/runs/job.LKTsg2y2
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ export OMP_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ export CACE_BUDGET_S=3300
++ CACE_BUDGET_S=3300
++ export CACE_K9_CACHE_ROOT=/home/EDU6/de_yuto/CaCE_reproduction/.local/k9-cache
++ CACE_K9_CACHE_ROOT=/home/EDU6/de_yuto/CaCE_reproduction/.local/k9-cache
++ umask 077
++ python -m cace.prepare --check
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ python -m scripts.k9
+Running reference
+Running A0
+A0-0-both
+A0-0-C4
+Traceback (most recent call last):
+  File "/home/EDU6/de_yuto/CaCE_reproduction/scripts/k9.py", line 265, in run
+    subprocess.run([sys.executable,"-m","scripts.k9",label,str(tmp/"ref.json")],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True,timeout=left if budget else None,env=env,stderr=log)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin/python', '-m', 'scripts.k9', 'A0', '/home/EDU6/de_yuto/CaCE_reproduction/runs/.k9-ju55gpbe/ref.json']' returned non-zero exit status 1.
+Running A1
+A1-0-C5
+A1-0-C4
+A1-0-both
+A1-1-both
+A1-1-C4
+A1-1-C5
+A1-both coverage True same True kernels 996
+Running E
+E-0-both
+E-0-F3
+E-1-F3
+E-1-both
+E-both coverage True same True kernels 864
+E-F3 coverage True same True kernels 945
+Running B
+B-0-both
+B-0-tuned
+B-1-tuned
+B-1-both
+B-both coverage True same True kernels 996
+B-tuned coverage True same True kernels 997
+Running A2
+A2-0-both
+A2-0-C4
+Traceback (most recent call last):
+  File "/home/EDU6/de_yuto/CaCE_reproduction/scripts/k9.py", line 265, in run
+    subprocess.run([sys.executable,"-m","scripts.k9",label,str(tmp/"ref.json")],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True,timeout=left if budget else None,env=env,stderr=log)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin/python', '-m', 'scripts.k9', 'A2', '/home/EDU6/de_yuto/CaCE_reproduction/runs/.k9-ju55gpbe/ref.json']' returned non-zero exit status 1.
+Running C
+C-0-both
+C-0-fold
+C-0-post
+C-0-custom
+C-0-mixed
+C-1-mixed
+C-1-custom
+C-1-post
+C-1-fold
+C-1-both
+C-both coverage True same True kernels 866
+C-fold coverage True same True kernels 865
+C-post coverage True same True kernels 870
+C-custom coverage True same True kernels 870
+C-mixed coverage True same True kernels 869
+Running A3
+A3-0-C5
+A3-0-C4
+A3-0-both
+A3-1-both
+A3-1-C4
+A3-1-C5
+A3-both coverage True same True kernels 864
+Running D0
+D0-0-both
+D0-0-pick6
+D0-1-pick6
+D0-1-both
+D0-both coverage True same True kernels 867
+D0-pick6 coverage True same True kernels 884
+Running A4
+A4-0-both
+A4-0-C4
+Traceback (most recent call last):
+  File "/home/EDU6/de_yuto/CaCE_reproduction/scripts/k9.py", line 265, in run
+    subprocess.run([sys.executable,"-m","scripts.k9",label,str(tmp/"ref.json")],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True,timeout=left if budget else None,env=env,stderr=log)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin/python', '-m', 'scripts.k9', 'A4', '/home/EDU6/de_yuto/CaCE_reproduction/runs/.k9-ju55gpbe/ref.json']' returned non-zero exit status 1.
+Running F
+Running D1
+D1-0-both
+D1-0-pick6
+D1-1-pick6
+D1-1-both
+D1-both coverage True same True kernels 996
+D1-pick6 coverage True same True kernels 1013
+Running A5
+A5-0-C5
+A5-0-C4
+A5-0-both
+A5-1-both
+A5-1-C4
+A5-1-C5
+A5-both coverage True same True kernels 844
+Running D2
+D2-0-both
+D2-0-pick6
+D2-1-pick6
+D2-1-both
+D2-both coverage True same True kernels 996
+D2-pick6 coverage True same True kernels 1012
+Partial K9: failed=['A0', 'A2', 'A4'], skipped=[]
+++ echo 'ERROR: line=27, exit_code=1, command=python -m scripts.k9'
+ERROR: line=27, exit_code=1, command=python -m scripts.k9

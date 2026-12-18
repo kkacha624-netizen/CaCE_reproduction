@@ -1,0 +1,231 @@
+Job output: /home/EDU6/de_yuto/CaCE_reproduction/runs/job.hHx3q8AJ
++ source /home/EDU6/de_yuto/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /home/EDU6/de_yuto/miniconda3/bin/conda
++++ dirname /home/EDU6/de_yuto/miniconda3/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ conda activate CaCE_Experiment
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate CaCE_Experiment
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate CaCE_Experiment
+++ '[' -n '' ']'
+++ /home/EDU6/de_yuto/miniconda3/bin/conda shell.posix activate CaCE_Experiment
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(CaCE_Experiment) '\''
+export PATH='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin'\''
+export CONDA_PREFIX='\''/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''CaCE_Experiment'\''
+export CONDA_PROMPT_MODIFIER='\''(CaCE_Experiment) '\''
+export CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/home/EDU6/de_yuto/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/home/EDU6/de_yuto/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(CaCE_Experiment) '
+++ export PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ PATH=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment/bin:/home/EDU6/de_yuto/miniconda3/condabin:/home/EDU6/de_yuto/.local/bin:/home/EDU6/de_yuto/bin:/system/tool/bin:/usr/local/bin:/usr/share/Modules/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/pbs/bin
+++ export CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ CONDA_PREFIX=/home/EDU6/de_yuto/miniconda3/envs/CaCE_Experiment
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=CaCE_Experiment
+++ CONDA_DEFAULT_ENV=CaCE_Experiment
+++ export 'CONDA_PROMPT_MODIFIER=(CaCE_Experiment) '
+++ CONDA_PROMPT_MODIFIER='(CaCE_Experiment) '
+++ export CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ _CONDA_EXE=/home/EDU6/de_yuto/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/EDU6/de_yuto/miniconda3/bin/python
+++ export _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
+++ _CONDA_ROOT=/home/EDU6/de_yuto/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ export PYTHONPATH=src
++ PYTHONPATH=src
++ echo =====================START=====================
+=====================START=====================
++ export OMP_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ export CACE_BUDGET_S=3300
++ CACE_BUDGET_S=3300
++ export CACE_K8_CACHE_ROOT=/home/EDU6/de_yuto/CaCE_reproduction/.local/k8-cache
++ CACE_K8_CACHE_ROOT=/home/EDU6/de_yuto/CaCE_reproduction/.local/k8-cache
++ umask 077
++ python -m cace.prepare --check
+Verified data/t10k-images-idx3-ubyte.gz (10000 images, SHA-256 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6)
++ python -m scripts.k8
+Running reference
+Running A0
+A0-0-F3
+A0-0-both
+A0-1-both
+A0-1-F3
+A0-F3 coverage True same True kernels 947
+A0-both coverage True same True kernels 866
+Running G
+G-0-F3
+G-0-both
+G-1-both
+G-1-F3
+G-F3 coverage True same True kernels 944
+G-both coverage True same True kernels 867
+Running C
+C-0-C0
+C-0-C1
+C-0-C2
+C-0-C3
+C-0-C4
+C-0-C5
+C-0-C6
+C-1-C6
+C-1-C5
+C-1-C4
+C-1-C3
+C-1-C2
+C-1-C1
+C-1-C0
+Running B0
+B0-0-F3
+B0-0-both
+B0-1-both
+B0-1-F3
+B0-F3 coverage True same True kernels 945
+B0-both coverage True same True kernels 866
+Running E
+E-0-E0
+E-0-E1
+E-0-E2
+E-0-E3
+E-1-E3
+E-1-E2
+E-1-E1
+E-1-E0
+E-E0 coverage True same True kernels 999
+E-E1 coverage True same True kernels 1331
+E-E2 coverage True same True kernels 1169
+E-E3 coverage True same True kernels 1162
+Running D0
+D0-fp32-natural coverage True same True kernels 1159
+D0-fp32-padded coverage True same True kernels 1029
+D0-pick0-natural coverage True same True kernels 1239
+D0-pick0-padded coverage True same True kernels 1126
+D0-pick6-natural coverage True same True kernels 1172
+D0-pick6-padded coverage True same True kernels 1046
+Running A1
+A1-0-both
+A1-0-F3
+A1-1-F3
+A1-1-both
+A1-both coverage True same True kernels 999
+A1-F3 coverage True same True kernels 1076
+Running B1
+B1-0-F3
+B1-0-both
+B1-1-both
+B1-1-F3
+B1-F3 coverage True same True kernels 947
+B1-both coverage True same True kernels 864
+Running D1
+D1-fp32-natural coverage True same True kernels 1027
+D1-fp32-padded coverage True same True kernels 1027
+D1-pick0-natural coverage True same True kernels 1127
+D1-pick0-padded coverage True same True kernels 1127
+D1-pick6-natural coverage True same True kernels 1045
+D1-pick6-padded coverage True same True kernels 1047
+Running A2
+A2-0-F3
+A2-0-both
+A2-1-both
+A2-1-F3
+A2-F3 coverage True same True kernels 944
+A2-both coverage True same True kernels 864
+Running F
+Running B2
+B2-0-F3
+B2-0-both
+B2-1-both
+B2-1-F3
+B2-F3 coverage True same True kernels 927
+B2-both coverage True same True kernels 845
+Running A3
+A3-0-both
+A3-0-F3
+A3-1-F3
+A3-1-both
+A3-both coverage True same True kernels 867
+A3-F3 coverage True same True kernels 947
+Running D2
+D2-fp32-natural coverage True same True kernels 1159
+D2-fp32-padded coverage True same True kernels 1026
+D2-pick0-natural coverage True same True kernels 1237
+D2-pick0-padded coverage True same True kernels 1126
+D2-pick6-natural coverage True same True kernels 1173
+D2-pick6-padded coverage True same True kernels 1048
+Running A4
+A4-0-F3
+A4-0-both
+A4-1-both
+A4-1-F3
+A4-F3 coverage True same True kernels 1076
+A4-both coverage True same True kernels 999
+Running A5
+A5-0-both
+A5-0-F3
+A5-1-F3
+A5-1-both
+A5-both coverage True same True kernels 867
+A5-F3 coverage True same True kernels 944
+Running B3
+B3-0-F3
+B3-0-both
+B3-1-both
+B3-1-F3
+B3-F3 coverage True same True kernels 927
+B3-both coverage True same True kernels 844
++ echo =====================END=====================
+=====================END=====================
