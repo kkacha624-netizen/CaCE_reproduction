@@ -32,3 +32,5 @@ crontab/
 /runs/.k8-*/
 /jobs/k9.sh
 /runs/.k9-*/
+/jobs/k10.sh
+/runs/.k10-*/

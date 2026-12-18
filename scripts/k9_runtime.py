@@ -37,6 +37,8 @@ def compatible(net):
 
 
 class Runner:
+    transform = staticmethod(both)
+
     def __init__(self, model, host, classes=10):
         if any(m.training for m in model.modules()) or not len(host) or len(host)%2 or host.is_cuda:
             raise ValueError("eval model and nonempty paired CPU inputs required")
@@ -46,7 +48,7 @@ class Runner:
                          host.dtype == torch.float32 and compatible(model))
         if self.fast:
             from . import k7_conv
-            self.net = both(deepcopy(model).cpu()).cuda()
+            self.net = self.transform(deepcopy(model).cpu()).cuda()
             self.forward = torch.compile(_forward,fullgraph=True)
             self.x = host.cuda()
             self.buffered = Buffered(host.pin_memory(),self.net,self.forward)
@@ -60,7 +62,7 @@ class Runner:
         if self.fast and not compatible(model):
             raise ValueError("incompatible model")
         if self.fast:
-            fresh = both(deepcopy(model).cpu())
+            fresh = self.transform(deepcopy(model).cpu())
             if repr(fresh) != repr(self.net):
                 raise ValueError("changed architecture")
             self.net.load_state_dict(fresh.state_dict(),strict=True)

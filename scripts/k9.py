@@ -24,6 +24,7 @@ from .k9_runtime import Runner
 from .profile_summary import analyze
 
 TASKS = ["reference","A0","A1","E","B","A2","C","A3","D0","A4","F","D1","A5","D2"]
+NAME = "k9"
 
 
 def policy(k):
@@ -38,12 +39,13 @@ def cache_key(k):
     return "shared" if k in ("A0","A2","A4","F","E","B","C") else k
 
 
-def prepare_cache(tmp,k,info):
-    cache = tmp/cache_key(k)
+def prepare_cache(tmp,k,info,*,name=NAME,key=cache_key):
+    cache = tmp/key(k)
     cache.mkdir(exist_ok=True)
-    if k == "A0" and os.environ.get("CACE_K9_CACHE_ROOT"):
+    variable = f"CACE_{name.upper()}_CACHE_ROOT"
+    if (k == "A0" or (name == "k10" and k == "F")) and os.environ.get(variable):
         import triton
-        root = Path(os.environ["CACE_K9_CACHE_ROOT"])
+        root = Path(os.environ[variable])
         root.mkdir(mode=0o700,parents=True,exist_ok=True)
         if root.is_symlink() or root.stat().st_uid != os.getuid() or root.stat().st_mode & 0o077:
             raise ValueError("private cache root required")
@@ -58,8 +60,8 @@ def prepare_cache(tmp,k,info):
         size = k8.cache_size(root)
         if dest.is_dir() and size <= k8.LIMIT:
             shutil.copytree(dest,cache,dirs_exist_ok=True)
-            info["origin"] = "previous"
-        elif size < k8.LIMIT:
+            info["origin"] = "previous" if k == "A0" else "snapshot"
+        elif k == "A0" and size < k8.LIMIT:
             return cache,dest
     return cache,None
 
@@ -112,8 +114,8 @@ def layers(root,tmp,label,model,x):
                  metrics=analyze(trace,isolated=True)))
 
 
-def swap(root,model,host,ref):
-    runner = Runner(model,host)
+def swap(root,model,host,ref,runner_type=Runner):
+    runner = runner_type(model,host)
     if not runner.fast:
         raise ValueError("expected fast path")
     changed = deepcopy(model)
@@ -143,12 +145,14 @@ def idle(root,call,ref):
         for delay in (0,50,500):
             for warm in (0,1):
                 sleep(delay/1000)
+                pre = None
                 if warm:
-                    timed(call,1,False)
+                    _,pre = timed(call,1,False)
+                    del _
                 y,t = timed(call,5,True)
                 tag = f"idle-{rep}-{delay}-{warm}"
                 k7.evidence(root,tag,"serial",ref,y)
-                rows.append(dict(tag=tag,**t))
+                rows.append(dict(tag=tag,pre=pre,**t))
     save(root/"E-idle.json",rows)
 
 
@@ -225,10 +229,13 @@ def execute(root,source,label):
             k8.trace(root,f"{label}-{k}",net,host,forward,last[k],classify=family)
 
 
-def run(root):
+def run(root,campaign=None):
+    if campaign is None:
+        campaign = sys.modules[__name__]
+    name = campaign.NAME
     root.mkdir()
-    tasks = list(TASKS)
-    if os.environ.get("K9_STATE_DICT"):
+    tasks = list(campaign.TASKS)
+    if os.environ.get(f"{name.upper()}_STATE_DICT"):
         tasks.insert(9,"CM")
     budget = int(os.environ.get("CACE_BUDGET_S","0"))
     start = perf_counter_ns()
@@ -239,8 +246,8 @@ def run(root):
              checkpoint="requested" if "CM" in tasks else "not supplied",
              elapsed_ns=perf_counter_ns()-start))
 
-    with TemporaryDirectory(dir=root.parent.parent, prefix=".k9-") as name:
-        tmp = Path(name)
+    with TemporaryDirectory(dir=root.parent.parent, prefix=f".{name}-") as temp:
+        tmp = Path(temp)
         for i,label in enumerate(tasks):
             left = budget-(perf_counter_ns()-start)/1e9
             if budget and left < 60:
@@ -251,18 +258,18 @@ def run(root):
             for key in list(env):
                 if key.startswith("MIOPEN_DEBUG_CONV_") or key in ("MIOPEN_FIND_MODE","MIOPEN_DEBUG_FIND_ONLY_SOLVER"):
                     env.pop(key)
-            env.update(k8.settings(policy(label))[1])
+            env.update(k8.settings(campaign.policy(label))[1])
             print("Running",label,flush=True)
             try:
                 info = {}
-                cache,dest = prepare_cache(tmp,label,info)
-                if label == "A0":
-                    save(root/"A0-cache.json",info)
+                cache,dest = prepare_cache(tmp,label,info,name=name,key=campaign.cache_key)
+                if label == "A0" or info:
+                    save(root/f"{label}-cache.json",info)
                 env.update(TORCHINDUCTOR_CACHE_DIR=str(cache/"inductor"),
                            TRITON_CACHE_DIR=str(cache/"triton"),
                            TORCH_LOGS="recompiles,graph_breaks")
                 with (root/f"{label}.log").open("w") as log:
-                    subprocess.run([sys.executable,"-m","scripts.k9",label,str(tmp/"ref.json")],
+                    subprocess.run([sys.executable,"-m",f"scripts.{name}",label,str(tmp/"ref.json")],
                                    check=True,timeout=left if budget else None,env=env,stderr=log)
             except (subprocess.SubprocessError, OSError, ValueError):
                 traceback.print_exc()
@@ -281,7 +288,7 @@ def run(root):
             report()
     report()
     if failed or skipped:
-        raise SystemExit(f"Partial K9: failed={failed}, skipped={skipped}")
+        raise SystemExit(f"Partial {name.upper()}: failed={failed}, skipped={skipped}")
 
 
 if __name__ == "__main__":

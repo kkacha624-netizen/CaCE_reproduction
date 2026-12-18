@@ -135,7 +135,7 @@ def evidence(root,stem,reference,ref,y,value=None,**info):
     return result
 
 
-def benchmark(root,label,calls,ref,reference="serial",last=None):
+def benchmark(root,label,calls,ref,reference="serial",last=None,preheat=()):
     initial,rows = {},[]
     for name,fn in calls.items():
         _,data = timed(fn,1,True)
@@ -147,7 +147,12 @@ def benchmark(root,label,calls,ref,reference="serial",last=None):
             stem = f"{label}-{cycle}-{name}"
             print(stem,flush=True)
             torch.cuda.reset_peak_memory_stats()
+            if name in preheat:
+                _,pre = timed(calls[name],1,True)
+                del _
             out,raw = timed(calls[name],51,True)
+            if name in preheat:
+                raw["pre"] = pre
             peak = torch.cuda.max_memory_allocated()
             y,value = out if isinstance(out,tuple) else (out,None)
             metrics = evidence(root,stem,reference,ref,y,value)

@@ -117,7 +117,7 @@ def family (extended : Bool) (name : String) : String := Id.run do
   if has "asmconv" then return "AsmConv"
   if has "igemm" then return if has "bf16" then "iGEMM-bf16" else "iGEMM"
   if has "_zn2ck" || has "ck::" then return "CK"
-  if extended && (has "_conv.kd" || has "_k9tile" || has "_k9post") then return "custom"
+  if extended && (has "_conv.kd" || has "_k9tile" || has "_k9post" || has "_k10") then return "custom"
   if ["_linear","_residual","_pair"].any has && !has "fused" then return "custom"
   return "other"
 
@@ -144,3 +144,65 @@ def probe (dir : Dir) (tag : String) (raw : Json) (extended := false) : IO Unit 
       total := total + t
     requireOk (names.all (fun x => groups.any (fun y => family extended x.1 == y.1)) &&
       (total - (← number j "total_kernel_ms")).natAbs ≤ 10^94) "group coverage"
+
+def samples (j : Json) : Check (List Nat) := do
+  return (← (← (← j.getObjVal? "samples").getArr?).mapM Json.getNat?).toList
+
+def micro (dir : Dir) (label : String) (newGrid := false) : IO Unit := do
+  let j ← read (dir / s!"{label}-search.json")
+  let layers := if (label == "B") != newGrid then [0,1] else List.range' 19 33
+  for i in layers do
+    let key := toString i
+    let obj := j.getObjValD key
+    let options := if newGrid && label == "C" then
+        ["linear128","warp2","stage1","stage3","warp8","compact","alt","pair"]
+      else if !newGrid && label == "B" then ["base","linear64","linear128","wide","tile","inside"]
+      else if i == 19 || i == 35 then ["base","fold"] else if newGrid then ["base","fold","post"] else ["base","fold","post","custom"]
+    let best ← checkIO key do
+      let mut best := ""
+      let mut cost := 0
+      for m in options do
+        let row ← obj.getObjVal? m
+        let mut score := 0
+        let mut ok := true
+        for n in ["4096","3616"] do
+          let r ← row.getObjVal? n
+          let t ← times r 11
+          let err ← number r "error"
+          requireOk (err ≥ 0) "error"
+          ok := ok && err ≤ 10^95
+          score := score + (if n == "4096" then 4 else 1)*t.1
+        if ok && (best == "" || score < cost) then
+          best := m
+          cost := score
+      requireOk (best != "" && obj.getObjValD "winner" == .str best) "winner"
+      return best
+    IO.println s!"{label} layer={i} winner={best}"
+
+def idle9 (dir : Dir) (ref : Matrix) (recorded := false) : IO Unit := do
+  let blocks ← read (dir / "E-blocks.json")
+  for i in [3:52] do
+    let mut total := 0
+    for n in [4096,3616] do
+      let t ← checkIO "E block" do times (← blocks.getObjVal? s!"{i}-{n}") 11
+      total := total + t.1 * (if n == 4096 then 4 else 1)
+    IO.println s!"E isolated block={i} weighted_ns={total}"
+  let rows ← checkIO "idle" (← read (dir / "E-idle.json")).getArr?
+  unless rows.size == 18 do throw (IO.userError "idle count")
+  let mut i := 0
+  for rep in [0,1,2] do
+    for delay in [0,50,500] do
+      for warm in [0,1] do
+        let tag := s!"idle-{rep}-{delay}-{warm}"
+        let row := rows[i]!
+        i := i+1
+        let ts ← checkIO tag do
+          if recorded then
+            if warm == 1 then
+              let _ ← times (← row.getObjVal? "pre") 1
+            else requireOk (row.getObjValD "pre" == .null) "unexpected preheat"
+          requireOk (row.getObjValD "tag" == .str tag) "idle order"
+          let _ ← times row 5
+          samples row
+        let (ok,_,_) ← verify dir tag "serial" ref
+        IO.println s!"{tag} I1={ok} first={ts.head!} rest={ts.tail}"
