@@ -151,6 +151,10 @@ def benchmark(root,label,calls,ref,reference="serial",last=None):
             peak = torch.cuda.max_memory_allocated()
             y,value = out if isinstance(out,tuple) else (out,None)
             metrics = evidence(root,stem,reference,ref,y,value)
+            # Prediction-only rows may precede reductions in the same CSV.
+            # Keep the evidence schema unchanged and leave those CSV cells empty.
+            metrics.setdefault("value", None)
+            metrics.setdefault("aggregate", None)
             if cycle and last is not None:
                 last[name] = y.cpu()
             stats = summary(raw["samples"])

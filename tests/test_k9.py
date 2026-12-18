@@ -1,3 +1,4 @@
+import csv
 import subprocess
 import unittest
 from pathlib import Path
@@ -13,6 +14,23 @@ from scripts.k9_search import Early, GRID
 
 
 class K9(unittest.TestCase):
+    def test_mixed_csv(self):
+        y = torch.tensor([[0.25,0.75],[0.75,0.25]])
+        calls = {"both":lambda:y, "C4":lambda:(y,0.5), "C5":lambda:(y,0.5)}
+        def fake(fn,n,diagnostics):
+            return fn(),dict(samples=[1]*n)
+        with TemporaryDirectory() as tmp, patch.object(k9.k7,"timed",fake), patch(
+                "torch.cuda.reset_peak_memory_stats"), patch("torch.cuda.max_memory_allocated",return_value=0):
+            root = Path(tmp)
+            for label,order in [("A0",calls),("A1",dict(reversed(list(calls.items()))))]:
+                k9.k7.benchmark(root,label,order,y)
+                with (root/f"{label}.csv").open(newline="",encoding="utf-8") as f:
+                    rows = list(csv.DictReader(f))
+                self.assertEqual([r["method"] for r in rows],list(order)+list(reversed(order)))
+                for row in rows:
+                    self.assertEqual(row["aggregate"],"" if row["method"]=="both" else "0.5")
+                    self.assertEqual(row["value"],"" if row["method"]=="both" else str(k9.k7.raw64(0.5)))
+
     def test_packed_paths(self):
         net = build("resnet100",28,10).eval()
         for layer in net.modules():
