@@ -64,3 +64,4 @@ def capture(model, host, device, batch, classes, path, *, forward=_forward):
         prof.export_chrome_trace(str(trace))
         with trace.open("rb") as source, path.open("xb") as target:
             copyfileobj(source, target)
+    return p
