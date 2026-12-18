@@ -28,3 +28,5 @@ jobs/k5.sh
 jobs/k6.sh
 /jobs/k7.sh
 crontab/
+/jobs/k8.sh
+/runs/.k8-*/

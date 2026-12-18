@@ -178,17 +178,18 @@ def profile(root,name,model,host,forward,expected):
     print(name,"coverage",credible,"same",same,"kernels",n,flush=True)
 
 
-def trained(root):
+def trained(root, seeds=(42,43), count=256, conditions=((0.9,0.1),(0.5,0.5),(0.1,0.9)),
+            eval_offset=2):
     torch.set_num_threads(1)
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = False
     forward = torch.compile(_forward,fullgraph=True)
     shared = classifier(128).eval().cuda()
-    for seed in [42,43]:
-        red,green,_ = pairs(256,seed+2)
+    for seed in seeds:
+        red,green,_ = pairs(count,seed+eval_offset)
         host = torch.cat([red,green])
         x = host.cuda()
-        for index,probs in enumerate([(0.9,0.1),(0.5,0.5),(0.1,0.9)]):
+        for index,probs in enumerate(conditions):
             tag = f"C{seed}-{index}"
             torch.manual_seed(seed)
             net = classifier(128)
