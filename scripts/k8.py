@@ -84,12 +84,12 @@ def family(name):
     return "other"
 
 
-def trace(root, tag, net, host, forward, y):
+def trace(root, tag, net, host, forward, y, classify=family):
     k7.profile(root, tag, net, host, forward, y)
     data = read(root/f"{tag}.profile.json")
     groups = {}
     for name, item in data["metrics"].get("kernel_breakdown", {}).items():
-        row = groups.setdefault(family(name), dict(calls=0, ms=0.0))
+        row = groups.setdefault(classify(name), dict(calls=0, ms=0.0))
         for key in row:
             row[key] += item[key]
     save(root/f"{tag}.groups.json", dict(groups=groups,

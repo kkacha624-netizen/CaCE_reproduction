@@ -110,3 +110,37 @@ def barsStudy (dir : Dir) (seeds : List Nat) (expected : List (List Nat)) (pairs
           ratio row "red" (9-2*(i:Int)) 10
           ratio row "mean" xs.sum (n*d)
           ratio row "variance" ((n:Int)*(xs.map fun x => x*x).sum-xs.sum*xs.sum) (n*(n-1)*d*d)
+
+def family (extended : Bool) (name : String) : String := Id.run do
+  let has := fun s => (name.toLower.splitOn s).length > 1
+  if has "transpose" then return "transpose"
+  if has "asmconv" then return "AsmConv"
+  if has "igemm" then return if has "bf16" then "iGEMM-bf16" else "iGEMM"
+  if has "_zn2ck" || has "ck::" then return "CK"
+  if extended && (has "_conv.kd" || has "_k9tile" || has "_k9post") then return "custom"
+  if ["_linear","_residual","_pair"].any has && !has "fused" then return "custom"
+  return "other"
+
+def probe (dir : Dir) (tag : String) (raw : Json) (extended := false) : IO Unit := do
+  profile dir tag raw
+  let p ← read (dir / (tag ++ ".profile.json"))
+  let j ← read (dir / (tag ++ ".groups.json"))
+  checkIO tag do
+    let valid := p.getObjValD "coverage" == .bool true && p.getObjValD "same" == .bool true
+    requireOk (j.getObjValD "usable" == .bool valid) "trace validity"
+    let metrics ← p.getObjVal? "metrics"
+    let names ← Profile.items ((metrics.getObjVal? "kernel_breakdown").toOption.getD (Json.mkObj []))
+    let groups ← Profile.items (← j.getObjVal? "groups")
+    let mut total : Int := 0
+    for (key,g) in groups do
+      let mut n := 0
+      let mut t : Int := 0
+      for (k,v) in names do
+        if family extended k == key then
+          n := n + (← countOf v "calls")
+          t := t + (← number v "ms")
+      requireOk (n > 0 && n == (← countOf g "calls") &&
+        (t - (← number g "ms")).natAbs ≤ 10^94) "kernel group"
+      total := total + t
+    requireOk (names.all (fun x => groups.any (fun y => family extended x.1 == y.1)) &&
+      (total - (← number j "total_kernel_ms")).natAbs ≤ 10^94) "group coverage"
